@@ -42,6 +42,17 @@ python3 -c "import re;s=open('web/index.html').read();open('/tmp/s.js','w').writ
 google-chrome --headless=new --window-size=1280,1500 --screenshot=shot.png "file://$PWD/web/index.html#p-0"
 ```
 
+On Windows (PowerShell, no `make`), use `scripts/dev.ps1`. Keep it in step with the Makefile,
+ASCII-only, and compatible with PowerShell 5.1.
+
+```powershell
+.\scripts\dev.ps1 setup    # .venv, dependencies, .env
+.\scripts\dev.ps1 db-up    # Postgres in Docker; waits until it is ready
+.\scripts\dev.ps1 seed     # schema + sample data (erases existing rows)
+.\scripts\dev.ps1 psql     # SQL shell in the Docker database
+.\scripts\dev.ps1 web      # prototype at http://localhost:8000/#climb
+```
+
 ## Routing (hash-based)
 
 | Hash | View |
