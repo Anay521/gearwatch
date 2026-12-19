@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gearwatch</title>
+<meta name="claude:search" content="A prototype outdoor gear price comparison store for camp and hike, climbing and running gear, laid out like the REI or Backcountry websites. You browse REI-style categories, open a product to compare retailer prices by size, see a price history chart with a buy-or-wait verdict, set price alerts, and read linked REI Expert Advice articles. Clean white retail design with black text, gray rules and sparing green and red. Uses sample prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#1b1b1b,#ececec);--mute:light-dark(#5f5f5f,#a3a3a3);--line:light-dark(#e3e3e3,#2c2c2c);--soft:light-dark(#f4f4f2,#1c1c1c);--green:light-dark(#2d5a3d,#7fbf93);--sale:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0;font-weight:600;letter-spacing:-.02em}
+a{color:inherit}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.mute{color:var(--mute)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.util{background:var(--soft);border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);text-align:center;padding:6px 12px}
+.hdr{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+.bar{border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:16px 24px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--green)}
+.find{flex:1 1 280px;display:flex}
+.find input{flex:1;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);transition:border-color .2s,box-shadow .2s,background .2s}
+.find input:focus{outline:0;background:var(--bg);border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 8%,transparent)}
+.alink{min-height:44px;display:flex;align-items:center;gap:6px;text-decoration:none;font-weight:600}
+.alink b{background:var(--ink);color:var(--bg);border-radius:10px;font-size:12px;padding:0 7px;line-height:20px}
+nav{border-bottom:1px solid var(--line);position:relative}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav .top{min-height:46px;padding:0 14px;border:0;border-bottom:2px solid transparent;background:none;font-weight:500;cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s;color:var(--mute)}
+nav .top:hover{color:var(--ink)}
+nav .top[aria-expanded=true],nav .top.on{border-bottom-color:var(--ink);color:var(--ink)}
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -16px rgba(0,0,0,.18);z-index:20;animation:drop .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.mega .wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 24px;padding-top:16px;padding-bottom:20px;overflow:visible}
+.mega a{display:block;padding:8px 10px;margin:0 -10px;border-radius:8px;text-decoration:none;transition:background .15s}
+.mega a:hover{background:var(--soft)}
+.mega a.all{font-weight:700;grid-column:1/-1}
+</style>
+<div class="util">Prototype: prices, stock and price history are sample data. Articles link to real REI Expert Advice pages.</div>
+<header class="hdr"><div class="bar"><div class="wrap">
+  <a class="logo" href="#">GEAR<span>WATCH</span></a>
+  <form class="find" id="findf" role="search"><input id="q" type="search" placeholder="Search for gear" aria-label="Search for gear" autocomplete="off"></form>
+  <a class="alink" href="#alerts">Price alerts <b id="acount">0</b></a>
+</div></div>
+<nav aria-label="Categories"><div class="wrap" id="nav"></div><div class="mega" id="mega" hidden></div></nav></header>
+
+<style>
+main{padding:20px 0 56px}
+#view>*{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:10px}
+.crumb a{color:var(--mute)}
+.cat h1{font-size:clamp(28px,3.6vw,38px);margin-bottom:4px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;margin-top:20px}
+.side h2{font-size:15px;margin:0 0 8px}
+.side ul{list-style:none;margin:0 0 20px;padding:0}
+.side a{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;margin:0 -10px;border-radius:8px;text-decoration:none;font-size:15px;transition:background .15s}
+.side a:hover{background:var(--soft)}
+.side a.on{font-weight:600;background:var(--soft)}
+.side a span{color:var(--mute)}
+.side a.none{color:var(--mute)}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px;font-size:15px}
+.tools select{min-height:40px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 20px}
+.tile{text-decoration:none;display:flex;flex-direction:column;gap:2px}
+.pic{aspect-ratio:1;background:radial-gradient(120% 90% at 50% 10%,var(--bg),var(--soft) 70%);border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;margin-bottom:10px;color:var(--mute);overflow:hidden}
+.pic svg{width:42%;height:42%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .pic svg{transform:scale(1.08) translateY(-2px)}
+.tile:hover .pic{border-color:color-mix(in srgb,var(--ink) 25%,var(--line))}
+.tile .br{font-weight:600;font-size:14px;color:var(--mute)}
+.tile .nm{font-size:15px}
+.tile:hover .nm{text-decoration:underline}
+.price{font-weight:600;font-size:17px;margin-top:4px;font-variant-numeric:tabular-nums}
+.price.sale{color:var(--sale)}
+.was{font-size:14px;color:var(--mute)}
+.was s{margin-left:2px}
+.deal{font-size:14px;color:var(--mute)}
+.deal.buy{color:var(--green);font-weight:600}
+.empty{padding:40px 0;color:var(--mute)}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px 14px}}
+.chips{display:none;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.chips a{flex:none;border:1px solid var(--line);padding:6px 12px;border-radius:999px;text-decoration:none;font-size:14px}
+.chips a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:820px){.chips{display:flex}}
+</style>
+<main class="wrap" id="view"></main>
+
+<style>
+.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:8px}
+@media(max-width:820px){.prod{grid-template-columns:minmax(0,1fr);gap:20px}}
+.prod .pic{margin:0}
+.prod .pic svg{width:34%;height:34%}
+.info .br{font-weight:700;color:var(--mute)}
+.info h1{font-size:clamp(26px,3.4vw,34px);margin:2px 0 12px}
+.info .price{font-size:26px}
+.verdict{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0}
+.verdict b{display:block;font-size:17px}
+.verdict.buy b{color:var(--green)}
+.verdict p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.lbl{font-weight:700;font-size:15px;margin:18px 0 8px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sizes button{min-width:52px;min-height:44px;padding:0 10px;border:1px solid var(--line);background:var(--bg);border-radius:8px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.sizes button:hover{border-color:var(--ink)}
+.sizes button:active{transform:scale(.96)}
+.sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.pr{font-weight:700;white-space:nowrap}
+tr.best td.pr{color:var(--sale)}
+td.out{color:var(--mute)}
+.alertf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.alertf input{width:130px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.btn{min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;transition:opacity .15s,transform .1s}
+.btn:hover{opacity:.88}.btn:active{transform:scale(.98)}
+.sec{margin-top:40px;border-top:1px solid var(--line);padding-top:24px}
+.sec h2{font-size:24px;margin-bottom:12px}
+.rangewrap{margin-bottom:10px}
+.range{display:inline-flex;gap:2px;padding:3px;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.range button{min-height:34px;padding:0 12px;border:0;background:none;border-radius:7px;cursor:pointer;font-size:14px;color:var(--mute);transition:background .15s,color .15s}
+.range button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:260px;touch-action:pan-y}
+.chart .line{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:4px 9px;border-radius:6px;white-space:nowrap;transform:translateX(-50%);display:none}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.facts div{border-top:1px solid var(--line);padding-top:8px}
+.facts b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.notes{margin:16px 0 0;padding-left:20px}
+.notes li{margin:6px 0}
+.arts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.art{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;min-height:150px;transition:border-color .2s,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.art:hover{border-color:color-mix(in srgb,var(--ink) 30%,var(--line));transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(0,0,0,.25)}
+.art .k{font-size:13px;color:var(--mute);font-weight:600}
+.art .t{font-weight:600;font-size:18px;line-height:1.25;letter-spacing:-.01em}
+.art .s{margin-top:auto;font-size:14px;color:var(--mute)}
+.art .f{font-size:13px;color:var(--green);font-weight:600}
+.al{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0}
+.al .pic{margin:0;width:64px}
+.al .st{font-size:15px}
+.al .st.hit{color:var(--green);font-weight:700}
+.al button{min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--bg);border-radius:8px;cursor:pointer}
+</style>
+
+<style>
+footer{border-top:1px solid var(--line);background:var(--soft);padding:28px 0 36px;font-size:15px;color:var(--mute)}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+footer b{display:block;color:var(--ink);margin-bottom:4px}
+</style>
+<footer><div class="wrap">
+  <div><b>Gearwatch</b>Compares gear prices across retailers and tracks price history so you know when to buy.</div>
+  <div><b>About this prototype</b>Prices and stock are generated sample data. A live version would use retailer affiliate feeds.</div>
+  <div><b>Articles</b>Related reading links to REI Expert Advice on rei.com.</div>
+</div></footer>
+
+<script>
+{
+const D=180, today=new Date();
+const R=['REI','Backcountry','evo','CampSaver','Amazon','Running Warehouse','Zappos'];
+const SH=['7','7.5','8','8.5','9','9.5','10','10.5','11','11.5','12'],SC=['38','39','40','41','42','43','44'],OS=['One size'],SA=['XS','S','M','L','XL'];
+const CAT={camp:'Camp & Hike',climb:'Climb',run:'Run'};
+const TAX={
+ camp:['Hiking','Backpacks','Tents','Sleeping Bags','Pads & Hammocks','Camp Kitchen','Camp Furniture','Hydration','Lighting','Electronics','Health & Safety','Gadgets & Gear'],
+ climb:['Climbing Shoes','Climbing Harnesses','Climbing Ropes','Hardware','Essentials','Climbing Clothing','Mountaineering','Webbing & Cords'],
+ run:["Men's Running Shoes","Men's Running Clothes","Women's Running Shoes","Women's Running Clothes",'Running Packs','Fitness Electronics','Running Gear']
+};
+const EA='https://www.rei.com/learn/expert-advice/';
+const A={
+ rockshoes:['Buying guide','How to Choose Rock Climbing Shoes','rock-shoes.html'],
+ bestclimbshoes:['Staff picks','The Best Climbing Shoes: Staff Picks','best-climbing-shoes.html'],
+ harness:['Buying guide','How to Choose Climbing Harnesses','climbing-harness.html'],
+ bestharness:['Staff picks','The Best Climbing Harnesses: Staff Picks','best-climbing-harnesses.html'],
+ belay:['Skills','How to Belay: Rock Climbing Basics','belay.html'],
+ belaylead:['Skills','How to Belay a Lead Climber','belay-lead-climber.html'],
+ carabiners:['Buying guide','How to Choose Carabiners','carabiners.html'],
+ sportlist:['Checklist','Sport Climbing Gear List','sport-climbing-checklist.html'],
+ sportbasics:['Skills','Sport Climbing Basics: Tips and Technique','sport-climbing-basics.html'],
+ ropes:['Buying guide','How to Choose Climbing Ropes','ropes.html'],
+ helmet:['Buying guide','How to Choose Climbing Helmets','climbing-helmet.html'],
+ startclimb:['Skills','Rock Climbing Basics: Getting Started','getting-started-rock-climbing.html'],
+ indoor:['Skills','Gym Climbing Basics: Indoor Climbing for Beginners','indoor-climbing.html'],
+ trailshoes:['Buying guide','Trail-Running Shoes Buying Guide','trail-running-shoes.html'],
+ besttrail:['Tested','The Best Trail-Running Shoes: Tested','best-trail-running-shoes.html'],
+ roadshoes:['Buying guide','How to Choose Running Shoes','running-shoes.html'],
+ vest:['Buying guide','How to Choose a Running Hydration Vest','how-to-choose-a-running-hydration-vest.html'],
+ bestvest:['Tested','The Best Running Hydration Vests: Tested','best-hydration-vests.html'],
+ gps:['Staff picks','The Best Running GPS Watches: Staff Picks','best-running-gps-watches.html'],
+ fitwatch:['Skills','How to Use a Fitness Watch for Trail Running','how-to-use-a-fitness-watch-for-trail-running.html'],
+ runlist:['Checklist','Essential Running Gear Checklist','essential-running-gear-checklist.html'],
+ traillist:['Checklist','Essential Trail-Running Gear','trail-running-gear-checklist.html'],
+ boots:['Buying guide','How to Choose Hiking Boots and Hiking Shoes','hiking-boots.html'],
+ bestboots:['Tested','The Best Hiking Boots: Tested','the-best-hiking-boots.html'],
+ backpack:['Buying guide','How to Choose a Backpack: Sizing and Fit','backpack.html'],
+ bpchecklist:['Checklist','Backpacking Gear Checklist','backpacking-checklist.html'],
+ bptent:['Buying guide','Backpacking Tents: How to Choose','backpacking-tent.html'],
+ bestbptent:['Tested','The Best Backpacking Tents: Tested','best-backpacking-tents.html'],
+ bagbp:['Buying guide','How to Choose Sleeping Bags for Backpacking','sleeping-bag-backpacking.html'],
+ bag:['Buying guide','Sleeping Bags for Camping: How to Choose','sleeping-bag.html'],
+ campkit:['Gear guide','The Perfect Camp Kit, at Four Different Price Points','the-perfect-camping-kit-at-four-different-price-points.html'],
+ pads:['Buying guide','How to Choose a Sleeping Pad','sleeping-pads.html'],
+ bestpads:['Tested','The Best Sleeping Pads for Camping: Tested','best-camping-sleeping-pads.html'],
+ ulist:['Checklist','Ultralight Backpacking Gear Checklist','ultralight-backpacking-checklist.html'],
+ beginners:['Skills','Backpacking Tips for Beginners','backpacking-beginners.html'],
+ chair:['Buying guide','How to Choose a Camp Chair','how-to-choose-a-camp-chair.html'],
+ bestchair:['Tested','The Best Camping Chairs: Tested','best-camp-chairs.html'],
+ campcheck:['Checklist','Camping Essentials Checklist','family-camping-checklist.html'],
+ campbeg:['Skills','Camping for Beginners','camping-for-beginners.html']
+};
+// i = icon, a = related articles (a "!" prefix means the article features this exact product)
+const P=[
+ {n:'Tarantulace Climbing Shoes',b:'La Sportiva',c:'climb',s:'Climbing Shoes',l:"Men's Climbing",m:89,sz:SC,fw:1,i:'shoe',a:['!bestclimbshoes','rockshoes','startclimb']},
+ {n:'Instinct VS Climbing Shoes',b:'Scarpa',c:'climb',s:'Climbing Shoes',l:"Men's Climbing",m:199,sz:SC,fw:1,roll:1,i:'shoe',a:['!bestclimbshoes','rockshoes','indoor']},
+ {n:"Defy Climbing Shoes - Women's",b:'Evolv',c:'climb',s:'Climbing Shoes',l:"Women's Climbing",m:129,sz:SH,fw:1,i:'shoe',a:['rockshoes','startclimb','indoor']},
+ {n:"Momentum Harness - Men's",b:'Black Diamond',c:'climb',s:'Climbing Harnesses',l:"Men's",m:70,sz:SA,i:'harness',a:['!bestharness','harness','startclimb']},
+ {n:'GRIGRI Belay Device',b:'Petzl',c:'climb',s:'Hardware',l:'Belay & Rappel',m:110,sz:OS,i:'biner',a:['belay','belaylead','carabiners']},
+ {n:'Positron Quickdraw',b:'Black Diamond',c:'climb',s:'Hardware',l:'Quickdraws',m:23,sz:['12 cm','16 cm'],i:'biner',a:['sportlist','sportbasics','carabiners']},
+ {n:'Velocity 9.8mm Rope',b:'Sterling',c:'climb',s:'Climbing Ropes',l:'Single Ropes',m:230,sz:['60 m','70 m'],i:'rope',a:['ropes','sportbasics','sportlist']},
+ {n:'Boreo Climbing Helmet',b:'Petzl',c:'climb',s:'Essentials',l:'Helmets',m:75,sz:['S/M','M/L'],i:'helmet',a:['helmet','startclimb']},
+ {n:"Speedgoat 6 Trail-Running Shoes - Men's",b:'HOKA',c:'run',s:"Men's Running Shoes",l:'Trail-Running',m:155,sz:SH,fw:1,i:'shoe',a:['trailshoes','besttrail','traillist']},
+ {n:"Cascadia 18 Trail-Running Shoes - Men's",b:'Brooks',c:'run',s:"Men's Running Shoes",l:'Trail-Running',m:140,sz:SH,fw:1,roll:1,i:'shoe',a:['trailshoes','besttrail','traillist']},
+ {n:"Clifton 10 Road-Running Shoes - Men's",b:'HOKA',c:'run',s:"Men's Running Shoes",l:'Road-Running',m:145,sz:SH,fw:1,i:'shoe',a:['roadshoes','runlist']},
+ {n:"Lone Peak 9 Trail-Running Shoes - Women's",b:'Altra',c:'run',s:"Women's Running Shoes",l:'Trail-Running',m:140,sz:SH,fw:1,i:'shoe',a:['trailshoes','besttrail','traillist']},
+ {n:"Speedcross 6 Trail-Running Shoes - Women's",b:'Salomon',c:'run',s:"Women's Running Shoes",l:'Trail-Running',m:140,sz:SH,fw:1,i:'shoe',a:['!besttrail','trailshoes','traillist']},
+ {n:'ADV Skin 12 Hydration Vest',b:'Salomon',c:'run',s:'Running Packs',l:'Hydration Vests',m:165,sz:SA,i:'pack',a:['!bestvest','vest','traillist']},
+ {n:'Forerunner 265 GPS Watch',b:'Garmin',c:'run',s:'Fitness Electronics',l:'GPS Sports Watches',m:450,sz:OS,roll:1,i:'watch',a:['gps','fitwatch','runlist']},
+ {n:"Moab 3 Mid Waterproof Hiking Boots - Men's",b:'Merrell',c:'camp',s:'Hiking',l:'Footwear',m:150,sz:SH,fw:1,i:'boot',a:['boots','bestboots','bpchecklist']},
+ {n:"Exos 58 Pack - Men's",b:'Osprey',c:'camp',s:'Backpacks',l:'Backpacking Packs',m:220,sz:['S/M','L/XL'],i:'pack',a:['backpack','bpchecklist','beginners']},
+ {n:'Copper Spur HV UL2 Tent',b:'Big Agnes',c:'camp',s:'Tents',l:'Backpacking Tents',m:550,sz:OS,i:'tent',a:['!bestbptent','bptent','bpchecklist']},
+ {n:'Disco 15 Down Sleeping Bag',b:'NEMO',c:'camp',s:'Sleeping Bags',l:"Men's",m:330,sz:['Regular','Long'],i:'bag',a:['!campkit','bag','bagbp']},
+ {n:'NeoAir XLite NXT Sleeping Pad',b:'Therm-a-Rest',c:'camp',s:'Pads & Hammocks',l:'Sleeping Pads',m:230,sz:['Short','Regular','Large'],roll:1,i:'pad',a:['pads','bestpads','ulist']},
+ {n:'PocketRocket 2 Stove',b:'MSR',c:'camp',s:'Camp Kitchen',l:'Stoves, Grills & Fuel',m:50,sz:OS,i:'stove',a:['bpchecklist','ulist','campbeg']},
+ {n:'Chair One Camp Chair',b:'Helinox',c:'camp',s:'Camp Furniture',l:'Chairs',m:110,sz:OS,i:'chair',a:['chair','bestchair','campcheck']},
+ {n:'Spot 400 Headlamp',b:'Black Diamond',c:'camp',s:'Lighting',l:'Headlamps',m:50,sz:OS,i:'lamp',a:['bpchecklist','campcheck','ulist']}
+];
+const IC={
+ shoe:'<path d="M6 30c0-6 2-12 4-16h8c2 4 6 7 12 8l10 2c3 1 4 3 4 6v2H6z"/><path d="M6 34h38"/><path d="M18 18l3 3M21 15l3 3"/>',
+ boot:'<path d="M12 6h12v16c4 2 10 3 14 4 3 1 4 3 4 6v4H8V22z"/><path d="M8 36h34M14 12h8M14 17h8"/>',
+ harness:'<ellipse cx="24" cy="16" rx="15" ry="6"/><path d="M14 21c-2 8 0 14 4 18M34 21c2 8 0 14-4 18M20 22l4 8 4-8"/>',
+ biner:'<path d="M18 6h12a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z"/><path d="M28 12v14"/>',
+ rope:'<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="4"/><path d="M38 32l6 8"/>',
+ helmet:'<path d="M6 30a18 18 0 0 1 36 0z"/><path d="M4 30h40M16 14l2 8M32 14l-2 8M24 12v10"/>',
+ pack:'<rect x="12" y="10" width="24" height="32" rx="6"/><path d="M18 10V6h12v4M12 24h24M20 30h8"/>',
+ watch:'<rect x="14" y="14" width="20" height="20" rx="5"/><path d="M18 14l2-8h8l2 8M18 34l2 8h8l2-8M24 20v5l3 2"/>',
+ tent:'<path d="M4 40L24 8l20 32z"/><path d="M24 8v32M18 40l6-12 6 12"/>',
+ bag:'<path d="M14 6h20a6 6 0 0 1 6 6v28a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V12a6 6 0 0 1 6-6z"/><path d="M8 18h32M24 6v12"/>',
+ pad:'<rect x="6" y="14" width="36" height="20" rx="4"/><path d="M14 14v20M22 14v20M30 14v20"/>',
+ stove:'<path d="M14 26h20l-4 16H18z"/><path d="M10 22h28M16 22l-4-6M32 22l4-6M24 22v-6M20 12c0-3 4-4 4-8 0 4 4 5 4 8a4 4 0 0 1-8 0z"/>',
+ chair:'<path d="M12 10l6 20h16l2-20M10 40l10-10M38 40L30 30M18 30l-4 10M30 30l4 10"/>',
+ lamp:'<rect x="16" y="18" width="16" height="12" rx="3"/><path d="M6 24h10M32 24h10M24 22v4M36 14l6-4M36 34l6 4"/>'
+};
+const icon=k=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IC[k]||IC.pack}</svg>`;
+
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hs=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7);
+const money=v=>'$'+v.toFixed(2);
+const day=d=>{const x=new Date(today);x.setDate(x.getDate()-(D-1-d));return x};
+const fmt=d=>day(d).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const slug=s=>s.toLowerCase().replace(/&/g,'and').replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
+P.forEach((p,i)=>{
+  p.id=i;const r=rng(i*977+13);
+  const shops=R.filter((s,j)=>s==='Running Warehouse'?p.c==='run'&&!!p.fw:s==='Zappos'?!!p.fw:(j===0||r()<0.8));
+  p.shops=shops.map(s=>{
+    const q=rng(hs(s)+i*31);const base=p.m*(0.98+q()*0.04);let sale=0,depth=0;const h=[];
+    for(let d=0;d<D;d++){
+      if(sale>0)sale--;else if(q()<0.022){sale=5+Math.floor(q()*18);depth=0.1+q()*0.22}
+      let f=sale>0?1-depth:1;
+      if((d>=38&&d<48)||(d>=148&&d<156))f=Math.min(f,0.78+q()*0.04);
+      if(p.roll&&d>D-28)f=Math.min(f,0.66+q()*0.06);
+      h.push(Math.max(1,Math.round(base*f)-0.05));
+    }
+    let stock=p.sz.filter(()=>q()<(p.roll?0.45:0.72));if(!stock.length)stock=[p.sz[Math.floor(q()*p.sz.length)]];
+    return{s,h,now:h[D-1],stock};
+  }).sort((a,b)=>a.now-b.now);
+  p.low=Array.from({length:D},(_,d)=>Math.min(...p.shops.map(x=>x.h[d])));
+  p.now=p.low[D-1];p.min=Math.min(...p.low);p.avg=p.low.reduce((a,b)=>a+b,0)/D;p.minDay=p.low.lastIndexOf(p.min);
+  p.sig=p.now<=p.min*1.03?'buy':p.now>p.avg*1.01?'wait':'fair';
+  p.off=1-p.now/p.m;
+});
+const SIG={buy:['Good time to buy','6-month low price'],wait:['Consider waiting','Usually cheaper'],fair:['Fair price','Below average price']};
+
+let st={q:'',sort:'deal',size:{},range:180};
+let alerts=[];try{alerts=JSON.parse(localStorage.getItem('gw-alerts2')||'[]')}catch(e){}
+const saveA=()=>{try{localStorage.setItem('gw-alerts2',JSON.stringify(alerts))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h==='alerts')return{v:'alerts'};
+  let m=h.match(/^p-(\d+)$/);if(m&&P[+m[1]])return{v:'prod',p:P[+m[1]]};
+  m=h.match(/^(camp|climb|run)(?:--([a-z0-9-]+))?$/);
+  if(m){const sub=m[2]?TAX[m[1]].find(s=>slug(s)===m[2]):'';return{v:'cat',c:m[1],s:sub||''}}
+  return{v:'cat',c:'',s:''};
+}
+function navBar(r){
+  $('nav').innerHTML=Object.entries(CAT).map(([k,v])=>`<button class="top ${r.c===k||(r.p&&r.p.c===k)?'on':''}" data-c="${k}" aria-expanded="false" aria-controls="mega">${v}</button>`).join('');
+}
+function openMega(k){
+  const open=$('mega').dataset.c===k&&!$('mega').hidden;
+  document.querySelectorAll('nav .top').forEach(b=>b.setAttribute('aria-expanded',String(!open&&b.dataset.c===k)));
+  if(open){$('mega').hidden=true;return}
+  $('mega').dataset.c=k;
+  $('mega').innerHTML=`<div class="wrap"><a class="all" href="#${k}">Shop all ${CAT[k]}</a>${TAX[k].map(s=>`<a href="#${k}--${slug(s)}">${s}</a>`).join('')}</div>`;
+  $('mega').hidden=false;
+}
+const closeMega=()=>{$('mega').hidden=true;document.querySelectorAll('nav .top').forEach(b=>b.setAttribute('aria-expanded','false'))};
+
+function tile(p){
+  const sale=p.off>0.03;
+  return `<a class="tile" href="#p-${p.id}"><div class="pic">${icon(p.i)}</div>
+  <span class="br">${p.b}</span><span class="nm">${p.n}</span>
+  <span class="price ${sale?'sale':''}">${money(p.now)}</span>
+  ${sale?`<span class="was">Compare at <s>${money(p.m)}</s></span>`:''}
+  <span class="deal ${p.sig==='buy'?'buy':''}">${SIG[p.sig][1]} · ${p.shops.length} stores</span></a>`;
+}
+function catView(r){
+  const q=st.q.trim().toLowerCase();
+  let list=P.filter(p=>(!r.c||p.c===r.c)&&(!r.s||p.s===r.s)&&(!q||[p.b,p.n,CAT[p.c],p.s,p.l].join(' ').toLowerCase().includes(q)));
+  const S={deal:(a,b)=>(a.now/a.min)-(b.now/b.min)||b.off-a.off,off:(a,b)=>b.off-a.off,lo:(a,b)=>a.now-b.now,hi:(a,b)=>b.now-a.now};
+  list.sort(S[st.sort]);
+  const title=q?`Results for "${esc(st.q)}"`:r.s||(r.c?CAT[r.c]:"Today's best gear deals");
+  const crumb=r.c?`<a href="#">Home</a> / ${r.s?`<a href="#${r.c}">${CAT[r.c]}</a> / ${r.s}`:CAT[r.c]}`:'Home';
+  const sideCats=r.c?[r.c]:Object.keys(CAT);
+  const side=sideCats.map(k=>`<h2>${CAT[k]}</h2><ul>${r.c?`<li><a href="#${k}" class="${!r.s?'on':''}">All ${CAT[k]} <span>${P.filter(p=>p.c===k).length}</span></a></li>`:''}${TAX[k].map(s=>{const n=P.filter(p=>p.c===k&&p.s===s).length;return `<li><a href="#${k}--${slug(s)}" class="${r.s===s?'on':''} ${n?'':'none'}">${s} <span>${n}</span></a></li>`}).join('')}</ul>`).join('');
+  const chips=r.c?`<div class="chips"><a href="#${r.c}" class="${!r.s?'on':''}">All</a>${TAX[r.c].map(s=>`<a href="#${r.c}--${slug(s)}" class="${r.s===s?'on':''}">${s}</a>`).join('')}</div>`:`<div class="chips">${Object.entries(CAT).map(([k,v])=>`<a href="#${k}">${v}</a>`).join('')}</div>`;
+  $('view').innerHTML=`<div class="cat"><div class="crumb">${crumb}</div><h1>${title}</h1>${chips}
+  <div class="layout"><aside class="side">${side}</aside><section>
+   <div class="tools"><span class="mute">${list.length} item${list.length===1?'':'s'}</span>
+   <label>Sort by <select id="sort"><option value="deal">Best deal</option><option value="off">Biggest discount</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></label></div>
+   ${list.length?`<div class="grid">${list.map(tile).join('')}</div>`:`<div class="empty">${q?'No gear matches that search.':'No tracked products in this category yet. A live version would fill it from retailer feeds.'}</div>`}
+  </section></div></div>`;
+  $('sort').value=st.sort;
+}
+function why(p){
+  if(p.sig==='buy')return `${money(p.now)} is within 3% of the lowest price in the last six months (${money(p.min)} on ${fmt(p.minDay)}).`;
+  if(p.sig==='wait')return `Today's best price is above the six-month average of ${money(p.avg)}. It has been as low as ${money(p.min)}.`;
+  return `Below the six-month average of ${money(p.avg)}, but not at the low of ${money(p.min)}.`;
+}
+function notes(p){
+  const onSale=Math.round(p.low.filter(v=>v<p.m*0.9).length/D*100);
+  const out=[`On sale (10% or more off) ${onSale}% of the last six months.`,`Prices dropped across retailers around ${fmt(40)} and ${fmt(150)}, during site-wide sales.`];
+  if(p.roll)out.push('A newer version has been released, so remaining stock is marked down and sizes are limited.');
+  else if(p.shops.length>1)out.push(`The gap between the cheapest and most expensive retailer today is ${money(p.shops[p.shops.length-1].now-p.shops[0].now)}.`);
+  return out;
+}
+function prodView(p){
+  const size=st.size[p.id]||'';
+  const rows=p.shops.map(x=>({...x,has:!size||x.stock.includes(size)})).sort((a,b)=>(b.has-a.has)||(a.now-b.now));
+  const sale=p.off>0.03;
+  $('view').innerHTML=`<div class="crumb"><a href="#">Home</a> / <a href="#${p.c}">${CAT[p.c]}</a> / <a href="#${p.c}--${slug(p.s)}">${p.s}</a> / ${p.l}</div>
+  <div class="prod"><div class="pic">${icon(p.i)}</div>
+  <div class="info"><div class="br">${p.b}</div><h1>${p.n}</h1>
+    <div class="price ${sale?'sale':''}">${money(p.now)}</div>${sale?`<div class="was">Compare at <s>${money(p.m)}</s> · ${Math.round(p.off*100)}% off at ${p.shops[0].s}</div>`:`<div class="was">Lowest price, at ${p.shops[0].s}</div>`}
+    <div class="verdict ${p.sig}"><b>${SIG[p.sig][0]}</b><p>${why(p)}</p></div>
+    <div class="lbl">Size${size?`: ${size}`:''}</div>
+    <div class="sizes" id="sizes">${p.sz.map(s=>`<button data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div>
+    <div class="lbl">Compare stores${size?` in size ${size}`:''}</div>
+    <div class="scroll"><table><thead><tr><th>Store</th><th>Price</th><th>${size?'In your size':'Sizes in stock'}</th></tr></thead><tbody>
+    ${rows.map((x,i)=>`<tr class="${i===0&&x.has?'best':''}"><td>${x.s}</td><td class="pr">${money(x.now)}</td><td class="${x.has?'':'out'}">${size?(x.has?'In stock':'Out of stock'):x.stock.join(', ')}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="lbl">Price alert</div>
+    <form class="alertf" id="af"><label class="mute" for="atarget">Notify me at or below</label><input id="atarget" type="number" min="1" step="1" inputmode="decimal" value="${Math.floor(p.min)}"><button class="btn" type="submit">${size?`Set alert for size ${size}`:'Choose a size first'}</button></form>
+  </div></div>
+  <div class="sec"><h2>Price history</h2>
+    <div class="rangewrap"><div class="range" id="range">${[30,90,180].map(n=>`<button data-r="${n}" aria-pressed="${st.range===n}">${n} days</button>`).join('')}</div></div>
+    <div class="chart"><svg id="svg" role="img" aria-label="Lowest price across stores over time"></svg><div class="tip" id="tip"></div></div>
+    <div class="facts"><div><b>${money(p.now)}</b><span>Lowest today</span></div><div><b>${money(p.min)}</b><span>6-month low</span></div><div><b>${money(p.avg)}</b><span>6-month average</span></div><div><b>${money(p.m)}</b><span>List price</span></div></div>
+    <ul class="notes">${notes(p).map(t=>`<li>${t}</li>`).join('')}</ul>
+  </div>
+  <div class="sec"><h2>Related articles</h2>
+    <div class="arts">${p.a.map(k=>{const f=k[0]==='!',a=A[k.replace('!','')];return `<a class="art" href="${EA+a[2]}" target="_blank" rel="noopener"><span class="k">${a[0]}</span><span class="t">${a[1]}</span>${f?'<span class="f">Features this product</span>':''}<span class="s">REI Expert Advice · rei.com ↗</span></a>`}).join('')}</div>
+  </div>
+  <div class="sec"><h2>More in ${p.s}</h2><div class="grid">${P.filter(x=>x.s===p.s&&x!==p).concat(P.filter(x=>x.c===p.c&&x.s!==p.s)).slice(0,4).map(tile).join('')}</div></div>`;
+  ro.disconnect();ro.observe($('svg'));
+}
+function draw(){
+  const svg=$('svg');if(!svg)return;const p=route().p;if(!p)return;
+  const n=st.range,s0=D-n,ser=p.low.slice(s0);
+  const W=svg.clientWidth||600,H=260,L=48,Rr=8,T=12,B=28;
+  const lo=Math.min(...ser)*0.92,hi=p.m*1.05;
+  const x=d=>L+(W-L-Rr)*d/(n-1),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  const pts=ser.map((v,d)=>`${x(d).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const mn=Math.min(...ser),mi=ser.lastIndexOf(mn);
+  const ticks=[0,1,2,3].map(k=>lo+(hi-lo)*k/3),xt=[0,Math.round((n-1)/3),Math.round(2*(n-1)/3),n-1];
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`${ticks.map(t=>`<line x1="${L}" x2="${W-Rr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--mute)">$${Math.round(t)}</text>`).join('')}
+  ${xt.map((d,i)=>`<text x="${x(d)}" y="${H-8}" text-anchor="${i===0?'start':i===3?'end':'middle'}" font-size="12" fill="var(--mute)">${fmt(s0+d)}</text>`).join('')}
+  <line x1="${L}" x2="${W-Rr}" y1="${y(p.m)}" y2="${y(p.m)}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${W-Rr}" y="${y(p.m)-6}" text-anchor="end" font-size="12" fill="var(--mute)">List price</text>
+  <polygon points="${x(0)},${H-B} ${pts} ${x(n-1)},${H-B}" fill="var(--ink)" opacity=".05"/>
+  <polyline class="line" pathLength="1" points="${pts}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="${x(mi)}" cy="${y(mn)}" r="4.5" fill="var(--bg)" stroke="var(--green)" stroke-width="2.5"/>
+  <circle cx="${x(n-1)}" cy="${y(ser[n-1])}" r="4.5" fill="var(--ink)"/>
+  <line id="hv" y1="${T}" y2="${H-B}" stroke="var(--ink)" opacity="0"/>`;
+  svg.onpointermove=e=>{const b=svg.getBoundingClientRect();const d=Math.max(0,Math.min(n-1,Math.round((e.clientX-b.left-L*b.width/W)/((W-L-Rr)*b.width/W)*(n-1))));
+    const hv=svg.querySelector('#hv');hv.setAttribute('x1',x(d));hv.setAttribute('x2',x(d));hv.setAttribute('opacity',.3);
+    const tip=$('tip');tip.style.display='block';tip.style.left=Math.max(60,Math.min(b.width-60,x(d)/W*b.width))+'px';tip.textContent=`${fmt(s0+d)}: ${money(ser[d])}`};
+  svg.onpointerleave=()=>{$('tip').style.display='none';svg.querySelector('#hv')?.setAttribute('opacity',0)};
+}
+const ro=new ResizeObserver(draw);
+function alertView(){
+  $('view').innerHTML=`<div class="crumb"><a href="#">Home</a> / Price alerts</div><div class="cat"><h1>Price alerts</h1></div>
+  <p class="mute">An alert is met when any store has your size in stock at or below your target. Saved in this browser only.</p>
+  ${alerts.length?alerts.map((a,i)=>{const p=P[a.id];if(!p)return'';const ok=p.shops.filter(x=>x.stock.includes(a.size)).sort((u,v)=>u.now-v.now);const hit=ok.find(x=>x.now<=a.target);
+   return `<div class="al"><a class="pic" href="#p-${p.id}">${icon(p.i)}</a><div><a href="#p-${p.id}"><b>${p.b}</b> ${p.n}</a><div class="mute">Size ${a.size} · target ${money(+a.target)}</div>
+   <div class="st ${hit?'hit':''}">${hit?`Target met: ${money(hit.now)} at ${hit.s}`:ok.length?`Best in your size: ${money(ok[0].now)} at ${ok[0].s}`:'Your size is out of stock everywhere'}</div></div>
+   <button data-rm="${i}">Remove</button></div>`}).join(''):'<p class="empty">No alerts yet. Open a product, pick a size and set a target price.</p>'}`;
+}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){
+  const r=route();closeMega();navBar(r);$('acount').textContent=alerts.length;
+  if(r.v==='prod')prodView(r.p);else if(r.v==='alerts')alertView();else catView(r);
+}
+
+addEventListener('hashchange',()=>{st.q='';$('q').value='';render();scrollTo(0,0)});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('.top');if(b)openMega(b.dataset.c)});
+$('mega').addEventListener('click',e=>{if(e.target.closest('a'))closeMega()});
+document.addEventListener('click',e=>{if(!e.target.closest('nav'))closeMega()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMega()});
+$('findf').addEventListener('submit',e=>{e.preventDefault();$('q').blur()});
+$('q').addEventListener('input',e=>{st.q=e.target.value;const r=route();if(r.v!=='cat'){history.replaceState(null,'',location.pathname+location.search);}catView(route())});
+$('view').addEventListener('change',e=>{if(e.target.id==='sort'){st.sort=e.target.value;catView(route())}});
+$('view').addEventListener('click',e=>{
+  const r=route();
+  const sb=e.target.closest('#sizes button');if(sb&&r.p){st.size[r.p.id]=sb.dataset.s===st.size[r.p.id]?'':sb.dataset.s;const y=scrollY;prodView(r.p);scrollTo(0,y);return}
+  const rb=e.target.closest('#range button');if(rb){st.range=+rb.dataset.r;document.querySelectorAll('#range button').forEach(b=>b.setAttribute('aria-pressed',String(b===rb)));draw();return}
+  const rm=e.target.closest('[data-rm]');if(rm){alerts.splice(+rm.dataset.rm,1);saveA();render()}
+});
+$('view').addEventListener('submit',e=>{
+  if(e.target.id!=='af')return;e.preventDefault();const p=route().p,size=st.size[p.id];
+  const btn=e.target.querySelector('.btn');
+  if(!size){btn.textContent='Pick a size above';$('sizes').querySelector('button')?.focus();return}
+  const t=parseFloat($('atarget').value);if(!(t>0))return;
+  alerts.unshift({id:p.id,size,target:t});saveA();$('acount').textContent=alerts.length;btn.textContent='Alert set';
+});
+
+const start=d=>{if(d&&d.sort)st={...st,...d};$('q').value=st.q||'';render()};
+window.claude?.hot?.snapshot(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

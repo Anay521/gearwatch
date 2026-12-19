@@ -1,0 +1,735 @@
+[
+ {
+  "brand": "La Sportiva",
+  "name": "Tarantulace Climbing Shoes",
+  "sport": "climb",
+  "subcategory": "Climbing Shoes",
+  "leaf": "Men's Climbing",
+  "list_price": 89,
+  "sizes": [
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "footwear": true,
+  "newer_model_out": false,
+  "icon": "shoe",
+  "articles": [
+   {
+    "key": "bestclimbshoes",
+    "features_product": true
+   },
+   {
+    "key": "rockshoes",
+    "features_product": false
+   },
+   {
+    "key": "startclimb",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Scarpa",
+  "name": "Instinct VS Climbing Shoes",
+  "sport": "climb",
+  "subcategory": "Climbing Shoes",
+  "leaf": "Men's Climbing",
+  "list_price": 199,
+  "sizes": [
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "footwear": true,
+  "newer_model_out": true,
+  "icon": "shoe",
+  "articles": [
+   {
+    "key": "bestclimbshoes",
+    "features_product": true
+   },
+   {
+    "key": "rockshoes",
+    "features_product": false
+   },
+   {
+    "key": "indoor",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Evolv",
+  "name": "Defy Climbing Shoes - Women's",
+  "sport": "climb",
+  "subcategory": "Climbing Shoes",
+  "leaf": "Women's Climbing",
+  "list_price": 129,
+  "sizes": [
+   "7",
+   "7.5",
+   "8",
+   "8.5",
+   "9",
+   "9.5",
+   "10",
+   "10.5",
+   "11",
+   "11.5",
+   "12"
+  ],
+  "footwear": true,
+  "newer_model_out": false,
+  "icon": "shoe",
+  "articles": [
+   {
+    "key": "rockshoes",
+    "features_product": false
+   },
+   {
+    "key": "startclimb",
+    "features_product": false
+   },
+   {
+    "key": "indoor",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Black Diamond",
+  "name": "Momentum Harness - Men's",
+  "sport": "climb",
+  "subcategory": "Climbing Harnesses",
+  "leaf": "Men's",
+  "list_price": 70,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "footwear": false,
+  "newer_model_out": false,
+  "icon": "harness",
+  "articles": [
+   {
+    "key": "bestharness",
+    "features_product": true
+   },
+   {
+    "key": "harness",
+    "features_product": false
+   },
+   {
+    "key": "startclimb",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Petzl",
+  "name": "GRIGRI Belay Device",
+  "sport": "climb",
+  "subcategory": "Hardware",
+  "leaf": "Belay & Rappel",
+  "list_price": 110,
+  "sizes": [
+   "One size"
+  ],
+  "footwear": false,
+  "newer_model_out": false,
+  "icon": "biner",
+  "articles": [
+   {
+    "key": "belay",
+    "features_product": false
+   },
+   {
+    "key": "belaylead",
+    "features_product": false
+   },
+   {
+    "key": "carabiners",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Black Diamond",
+  "name": "Positron Quickdraw",
+  "sport": "climb",
+  "subcategory": "Hardware",
+  "leaf": "Quickdraws",
+  "list_price": 23,
+  "sizes": [
+   "12 cm",
+   "16 cm"
+  ],
+  "footwear": false,
+  "newer_model_out": false,
+  "icon": "biner",
+  "articles": [
+   {
+    "key": "sportlist",
+    "features_product": false
+   },
+   {
+    "key": "sportbasics",
+    "features_product": false
+   },
+   {
+    "key": "carabiners",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Sterling",
+  "name": "Velocity 9.8mm Rope",
+  "sport": "climb",
+  "subcategory": "Climbing Ropes",
+  "leaf": "Single Ropes",
+  "list_price": 230,
+  "sizes": [
+   "60 m",
+   "70 m"
+  ],
+  "footwear": false,
+  "newer_model_out": false,
+  "icon": "rope",
+  "articles": [
+   {
+    "key": "ropes",
+    "features_product": false
+   },
+   {
+    "key": "sportbasics",
+    "features_product": false
+   },
+   {
+    "key": "sportlist",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Petzl",
+  "name": "Boreo Climbing Helmet",
+  "sport": "climb",
+  "subcategory": "Essentials",
+  "leaf": "Helmets",
+  "list_price": 75,
+  "sizes": [
+   "S/M",
+   "M/L"
+  ],
+  "footwear": false,
+  "newer_model_out": false,
+  "icon": "helmet",
+  "articles": [
+   {
+    "key": "helmet",
+    "features_product": false
+   },
+   {
+    "key": "startclimb",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "HOKA",
+  "name": "Speedgoat 6 Trail-Running Shoes - Men's",
+  "sport": "run",
+  "subcategory": "Men's Running Shoes",
+  "leaf": "Trail-Running",
+  "list_price": 155,
+  "sizes": [
+   "7",
+   "7.5",
+   "8",
+   "8.5",
+   "9",
+   "9.5",
+   "10",
+   "10.5",
+   "11",
+   "11.5",
+   "12"
+  ],
+  "footwear": true,
+  "newer_model_out": false,
+  "icon": "shoe",
+  "articles": [
+   {
+    "key": "trailshoes",
+    "features_product": false
+   },
+   {
+    "key": "besttrail",
+    "features_product": false
+   },
+   {
+    "key": "traillist",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Brooks",
+  "name": "Cascadia 18 Trail-Running Shoes - Men's",
+  "sport": "run",
+  "subcategory": "Men's Running Shoes",
+  "leaf": "Trail-Running",
+  "list_price": 140,
+  "sizes": [
+   "7",
+   "7.5",
+   "8",
+   "8.5",
+   "9",
+   "9.5",
+   "10",
+   "10.5",
+   "11",
+   "11.5",
+   "12"
+  ],
+  "footwear": true,
+  "newer_model_out": true,
+  "icon": "shoe",
+  "articles": [
+   {
+    "key": "trailshoes",
+    "features_product": false
+   },
+   {
+    "key": "besttrail",
+    "features_product": false
+   },
+   {
+    "key": "traillist",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "HOKA",
+  "name": "Clifton 10 Road-Running Shoes - Men's",
+  "sport": "run",
+  "subcategory": "Men's Running Shoes",
+  "leaf": "Road-Running",
+  "list_price": 145,
+  "sizes": [
+   "7",
+   "7.5",
+   "8",
+   "8.5",
+   "9",
+   "9.5",
+   "10",
+   "10.5",
+   "11",
+   "11.5",
+   "12"
+  ],
+  "footwear": true,
+  "newer_model_out": false,
+  "icon": "shoe",
+  "articles": [
+   {
+    "key": "roadshoes",
+    "features_product": false
+   },
+   {
+    "key": "runlist",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Altra",
+  "name": "Lone Peak 9 Trail-Running Shoes - Women's",
+  "sport": "run",
+  "subcategory": "Women's Running Shoes",
+  "leaf": "Trail-Running",
+  "list_price": 140,
+  "sizes": [
+   "7",
+   "7.5",
+   "8",
+   "8.5",
+   "9",
+   "9.5",
+   "10",
+   "10.5",
+   "11",
+   "11.5",
+   "12"
+  ],
+  "footwear": true,
+  "newer_model_out": false,
+  "icon": "shoe",
+  "articles": [
+   {
+    "key": "trailshoes",
+    "features_product": false
+   },
+   {
+    "key": "besttrail",
+    "features_product": false
+   },
+   {
+    "key": "traillist",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Salomon",
+  "name": "Speedcross 6 Trail-Running Shoes - Women's",
+  "sport": "run",
+  "subcategory": "Women's Running Shoes",
+  "leaf": "Trail-Running",
+  "list_price": 140,
+  "sizes": [
+   "7",
+   "7.5",
+   "8",
+   "8.5",
+   "9",
+   "9.5",
+   "10",
+   "10.5",
+   "11",
+   "11.5",
+   "12"
+  ],
+  "footwear": true,
+  "newer_model_out": false,
+  "icon": "shoe",
+  "articles": [
+   {
+    "key": "besttrail",
+    "features_product": true
+   },
+   {
+    "key": "trailshoes",
+    "features_product": false
+   },
+   {
+    "key": "traillist",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Salomon",
+  "name": "ADV Skin 12 Hydration Vest",
+  "sport": "run",
+  "subcategory": "Running Packs",
+  "leaf": "Hydration Vests",
+  "list_price": 165,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "footwear": false,
+  "newer_model_out": false,
+  "icon": "pack",
+  "articles": [
+   {
+    "key": "bestvest",
+    "features_product": true
+   },
+   {
+    "key": "vest",
+    "features_product": false
+   },
+   {
+    "key": "traillist",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Garmin",
+  "name": "Forerunner 265 GPS Watch",
+  "sport": "run",
+  "subcategory": "Fitness Electronics",
+  "leaf": "GPS Sports Watches",
+  "list_price": 450,
+  "sizes": [
+   "One size"
+  ],
+  "footwear": false,
+  "newer_model_out": true,
+  "icon": "watch",
+  "articles": [
+   {
+    "key": "gps",
+    "features_product": false
+   },
+   {
+    "key": "fitwatch",
+    "features_product": false
+   },
+   {
+    "key": "runlist",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Merrell",
+  "name": "Moab 3 Mid Waterproof Hiking Boots - Men's",
+  "sport": "camp",
+  "subcategory": "Hiking",
+  "leaf": "Footwear",
+  "list_price": 150,
+  "sizes": [
+   "7",
+   "7.5",
+   "8",
+   "8.5",
+   "9",
+   "9.5",
+   "10",
+   "10.5",
+   "11",
+   "11.5",
+   "12"
+  ],
+  "footwear": true,
+  "newer_model_out": false,
+  "icon": "boot",
+  "articles": [
+   {
+    "key": "boots",
+    "features_product": false
+   },
+   {
+    "key": "bestboots",
+    "features_product": false
+   },
+   {
+    "key": "bpchecklist",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Osprey",
+  "name": "Exos 58 Pack - Men's",
+  "sport": "camp",
+  "subcategory": "Backpacks",
+  "leaf": "Backpacking Packs",
+  "list_price": 220,
+  "sizes": [
+   "S/M",
+   "L/XL"
+  ],
+  "footwear": false,
+  "newer_model_out": false,
+  "icon": "pack",
+  "articles": [
+   {
+    "key": "backpack",
+    "features_product": false
+   },
+   {
+    "key": "bpchecklist",
+    "features_product": false
+   },
+   {
+    "key": "beginners",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Big Agnes",
+  "name": "Copper Spur HV UL2 Tent",
+  "sport": "camp",
+  "subcategory": "Tents",
+  "leaf": "Backpacking Tents",
+  "list_price": 550,
+  "sizes": [
+   "One size"
+  ],
+  "footwear": false,
+  "newer_model_out": false,
+  "icon": "tent",
+  "articles": [
+   {
+    "key": "bestbptent",
+    "features_product": true
+   },
+   {
+    "key": "bptent",
+    "features_product": false
+   },
+   {
+    "key": "bpchecklist",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "NEMO",
+  "name": "Disco 15 Down Sleeping Bag",
+  "sport": "camp",
+  "subcategory": "Sleeping Bags",
+  "leaf": "Men's",
+  "list_price": 330,
+  "sizes": [
+   "Regular",
+   "Long"
+  ],
+  "footwear": false,
+  "newer_model_out": false,
+  "icon": "bag",
+  "articles": [
+   {
+    "key": "campkit",
+    "features_product": true
+   },
+   {
+    "key": "bag",
+    "features_product": false
+   },
+   {
+    "key": "bagbp",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Therm-a-Rest",
+  "name": "NeoAir XLite NXT Sleeping Pad",
+  "sport": "camp",
+  "subcategory": "Pads & Hammocks",
+  "leaf": "Sleeping Pads",
+  "list_price": 230,
+  "sizes": [
+   "Short",
+   "Regular",
+   "Large"
+  ],
+  "footwear": false,
+  "newer_model_out": true,
+  "icon": "pad",
+  "articles": [
+   {
+    "key": "pads",
+    "features_product": false
+   },
+   {
+    "key": "bestpads",
+    "features_product": false
+   },
+   {
+    "key": "ulist",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "MSR",
+  "name": "PocketRocket 2 Stove",
+  "sport": "camp",
+  "subcategory": "Camp Kitchen",
+  "leaf": "Stoves, Grills & Fuel",
+  "list_price": 50,
+  "sizes": [
+   "One size"
+  ],
+  "footwear": false,
+  "newer_model_out": false,
+  "icon": "stove",
+  "articles": [
+   {
+    "key": "bpchecklist",
+    "features_product": false
+   },
+   {
+    "key": "ulist",
+    "features_product": false
+   },
+   {
+    "key": "campbeg",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Helinox",
+  "name": "Chair One Camp Chair",
+  "sport": "camp",
+  "subcategory": "Camp Furniture",
+  "leaf": "Chairs",
+  "list_price": 110,
+  "sizes": [
+   "One size"
+  ],
+  "footwear": false,
+  "newer_model_out": false,
+  "icon": "chair",
+  "articles": [
+   {
+    "key": "chair",
+    "features_product": false
+   },
+   {
+    "key": "bestchair",
+    "features_product": false
+   },
+   {
+    "key": "campcheck",
+    "features_product": false
+   }
+  ]
+ },
+ {
+  "brand": "Black Diamond",
+  "name": "Spot 400 Headlamp",
+  "sport": "camp",
+  "subcategory": "Lighting",
+  "leaf": "Headlamps",
+  "list_price": 50,
+  "sizes": [
+   "One size"
+  ],
+  "footwear": false,
+  "newer_model_out": false,
+  "icon": "lamp",
+  "articles": [
+   {
+    "key": "bpchecklist",
+    "features_product": false
+   },
+   {
+    "key": "campcheck",
+    "features_product": false
+   },
+   {
+    "key": "ulist",
+    "features_product": false
+   }
+  ]
+ }
+]

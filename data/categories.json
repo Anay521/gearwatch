@@ -1,0 +1,47 @@
+[
+ {
+  "key": "camp",
+  "name": "Camp & Hike",
+  "subcategories": [
+   "Hiking",
+   "Backpacks",
+   "Tents",
+   "Sleeping Bags",
+   "Pads & Hammocks",
+   "Camp Kitchen",
+   "Camp Furniture",
+   "Hydration",
+   "Lighting",
+   "Electronics",
+   "Health & Safety",
+   "Gadgets & Gear"
+  ]
+ },
+ {
+  "key": "climb",
+  "name": "Climb",
+  "subcategories": [
+   "Climbing Shoes",
+   "Climbing Harnesses",
+   "Climbing Ropes",
+   "Hardware",
+   "Essentials",
+   "Climbing Clothing",
+   "Mountaineering",
+   "Webbing & Cords"
+  ]
+ },
+ {
+  "key": "run",
+  "name": "Run",
+  "subcategories": [
+   "Men's Running Shoes",
+   "Men's Running Clothes",
+   "Women's Running Shoes",
+   "Women's Running Clothes",
+   "Running Packs",
+   "Fitness Electronics",
+   "Running Gear"
+  ]
+ }
+]
