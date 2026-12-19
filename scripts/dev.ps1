@@ -1,5 +1,5 @@
 # Windows equivalent of the Makefile. Works in Windows PowerShell 5.1 and later.
-# Usage: .\scripts\dev.ps1 <setup|db-up|seed|psql|web>
+# Usage: .\scripts\dev.ps1 <setup|db-up|seed|import-sample|psql|web>
 param([string]$Command = '')
 
 $ErrorActionPreference = 'Stop'
@@ -10,11 +10,12 @@ function Show-Usage {
     Write-Host @'
 Usage: .\scripts\dev.ps1 <command>
 
-  setup   create .venv, install dependencies, create .env if missing
-  db-up   start Postgres in Docker and wait until it is ready
-  seed    rebuild the schema, load the catalog + SAMPLE price history
-  psql    open a SQL shell in the Docker database
-  web     serve the prototype at http://localhost:8000
+  setup          create .venv, install dependencies, create .env if missing
+  db-up          start Postgres in Docker and wait until it is ready
+  seed           rebuild the schema, load the catalog + SAMPLE price history
+  import-sample  import the SAMPLE retailer feeds as today's prices
+  psql           open a SQL shell in the Docker database
+  web            serve the prototype at http://localhost:8000
 '@
 }
 
@@ -83,7 +84,8 @@ function Invoke-DbUp {
     Wait-Database
 }
 
-function Invoke-Seed {
+# Runs a script block with DATABASE_URL from .env, then restores the old value.
+function Invoke-WithDatabaseUrl([scriptblock]$Action) {
     if (-not (Test-Path $VenvPython)) { throw 'No .venv found. Run this first: .\scripts\dev.ps1 setup' }
     $previous = $env:DATABASE_URL
     try {
@@ -93,12 +95,28 @@ function Invoke-Seed {
                 if ($line -match '^\s*DATABASE_URL\s*=\s*(.+?)\s*$') { $env:DATABASE_URL = $Matches[1] }
             }
         }
+        & $Action
+    }
+    finally {
+        $env:DATABASE_URL = $previous   # $null removes it, so nothing leaks into the session
+    }
+}
+
+function Invoke-Seed {
+    Invoke-WithDatabaseUrl {
         Write-Host 'Rebuilding every table with SAMPLE data. Existing rows are erased.'
         & $VenvPython db\seed.py
         Assert-Success 'Seeding failed. If it could not connect, run this first: .\scripts\dev.ps1 db-up'
     }
-    finally {
-        $env:DATABASE_URL = $previous   # $null removes it, so nothing leaks into the session
+}
+
+function Invoke-ImportSample {
+    Invoke-WithDatabaseUrl {
+        foreach ($retailer in 'Backcountry', 'CampSaver') {
+            $feed = "data\sample_feeds\sample_$($retailer.ToLower()).csv"
+            & $VenvPython ingest\import_feed.py --retailer $retailer $feed
+            Assert-Success "Importing $feed failed. The database must be running (db-up) and seeded (seed)."
+        }
     }
 }
 
@@ -124,6 +142,7 @@ try {
         'setup' { Invoke-Setup }
         'db-up' { Invoke-DbUp }
         'seed'  { Invoke-Seed }
+        'import-sample' { Invoke-ImportSample }
         'psql'  { Invoke-Psql }
         'web'   { Invoke-Web }
         ''      { Show-Usage }

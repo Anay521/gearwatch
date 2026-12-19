@@ -10,6 +10,9 @@ size-specific price alerts, and links to related REI Expert Advice articles.
   It still generates its own sample data in the browser.
 - **Database (done, roadmap step 2):** Postgres schema in `db/schema.sql`. `db/seed.py` loads
   the catalog from `data/*.json` plus 180 days of deterministic sample prices.
+- **Feed importer (roadmap step 3, first half):** `ingest/import_feed.py` imports one retailer CSV per
+  run. `data/sample_feeds/` holds fake feeds. Column names live in `COLUMNS` and are unverified
+  against a real AvantLink feed.
 - **All prices, stock and history are generated sample data** (seeded RNG in the script).
   Article links are real and verified.
 - **Planned:** a real backend fed by affiliate product feeds (AvantLink first, then Amazon
@@ -21,7 +24,7 @@ size-specific price alerts, and links to related REI Expert Advice articles.
 |---|---|---|
 | Frontend | Single `index.html`, vanilla JS, no framework | Same UI, reading from an API |
 | Data | Postgres via `db/seed.py` (UI still uses in-browser `P` array) | Postgres, filled by feeds |
-| Ingest | none | Python daily job that downloads retailer datafeeds |
+| Ingest | `ingest/import_feed.py`, run by hand on sample CSVs | Python daily job that downloads retailer datafeeds |
 | API | none | Python (FastAPI) |
 | Alerts | `localStorage` key `gw-alerts2` | DB table + email |
 | Fonts | Geist (Google Fonts) | same |
@@ -30,6 +33,7 @@ size-specific price alerts, and links to related REI Expert Advice articles.
 
 ```bash
 make setup && make db-up && make seed   # venv, Postgres in Docker, schema + sample data
+make import-sample                      # sample feeds -> today's prices (run after seed)
 make psql                               # SQL shell (DATABASE_URL from .env)
 make seed-catalog                       # catalog only, no sample prices
 make web                                # prototype at http://localhost:8000/#climb
@@ -49,6 +53,7 @@ ASCII-only, and compatible with PowerShell 5.1.
 .\scripts\dev.ps1 setup    # .venv, dependencies, .env
 .\scripts\dev.ps1 db-up    # Postgres in Docker; waits until it is ready
 .\scripts\dev.ps1 seed     # schema + sample data (erases existing rows)
+.\scripts\dev.ps1 import-sample   # sample feeds -> today's prices (run after seed)
 .\scripts\dev.ps1 psql     # SQL shell in the Docker database
 .\scripts\dev.ps1 web      # prototype at http://localhost:8000/#climb
 ```
@@ -70,7 +75,8 @@ Hashes are ASCII letters, digits and hyphens only.
 The real schema is `db/schema.sql`: tables `retailers`, `categories`, `products`, `product_sizes`,
 `listings`, `price_snapshots`, `articles`, `product_articles`, `alerts`, plus the views
 `product_daily_low` (the chart series) and `product_stats` (the verdict). Price history = `price_snapshots`, one row per
-listing per day. Never update past snapshots; insert new days only.
+listing per day. Never update past snapshots; insert new days only. Today's row may be updated by
+a same-day re-import.
 
 Prototype `P` array fields map to it like this:
 
@@ -210,7 +216,7 @@ shopping tool, so motion should help people scan and compare, never slow them do
 
 1. ~~Repo setup: `web/`, git, this file.~~ Done
 2. ~~Postgres schema + seed from prototype data.~~ Done
-3. Feed importer against a sample AvantLink-format CSV, then a daily cron job.
+3. ~~Feed importer against a sample AvantLink-format CSV.~~ Done. Next: a daily cron job.
 4. Product matching across retailers (brand + model + UPC/GTIN when present).
 5. API endpoints: `/products`, `/products/:id`, `/products/:id/history`, `/alerts`.
 6. Point the frontend at the API; remove the RNG data.

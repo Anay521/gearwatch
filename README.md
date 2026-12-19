@@ -61,9 +61,28 @@ On macOS or Linux, if seeding fails with a connection error, Postgres is probabl
 
 > **Seeding erases the database.** Every way of seeding, including catalog only, will drop and recreate every table, including alerts and price history.
 
+### Import a retailer feed
+
+With the database running and seeded, import the two sample feeds as today's prices:
+
+```bash
+make import-sample                   # macOS / Linux
+.\scripts\dev.ps1 import-sample      # Windows
+```
+
+To import a single file, use the Python in your virtualenv (`.venv/bin/python`, or `.venv\Scripts\python` on Windows). `--dry-run` shows what would change without saving it:
+
+```bash
+.venv/bin/python ingest/import_feed.py --retailer Backcountry data/sample_feeds/sample_backcountry.csv --dry-run
+```
+
+- Rows match a product only when brand and name are the same, ignoring case, accents and punctuation. Other rows are reported and skipped.
+- Importing again on the same day updates today's prices. It never adds duplicates or changes earlier days.
+- The sample feeds are fake and include a few bad rows on purpose, so expect some to be skipped. Their columns are modeled on AvantLink's format but haven't been checked against a real feed.
+
 ### Configuration
 
-`DATABASE_URL` sets the database connection. It defaults to the Docker database, `postgresql://gearwatch:gearwatch@localhost:5432/gearwatch`. `make` and `dev.ps1 seed` read it from `.env`; if you run `db/seed.py` directly, set it in your shell. `dev.ps1 psql` always opens the Docker database, whatever `DATABASE_URL` says.
+`DATABASE_URL` sets the database connection. It defaults to the Docker database, `postgresql://gearwatch:gearwatch@localhost:5432/gearwatch`. `make` and `dev.ps1` read it from `.env`; if you run a Python script directly, set it in your shell. `dev.ps1 psql` always opens the Docker database, whatever `DATABASE_URL` says.
 
 ### Example queries
 
@@ -98,6 +117,8 @@ Today's lowest price across all stores is compared with the last 180 days. The f
 |---|---|
 | `web/index.html` | The whole prototype UI: HTML, CSS and vanilla JS |
 | `data/*.json` | Catalog: retailers, categories, products and articles |
+| `data/sample_feeds/*.csv` | Fake retailer feeds for testing the importer |
+| `ingest/import_feed.py` | Imports one retailer's feed as today's prices |
 | `db/schema.sql` | Postgres tables, plus the `product_daily_low` and `product_stats` views |
 | `db/seed.py` | Loads the catalog and sample prices (`--no-prices` for the catalog only) |
 | `scripts/dev.ps1` | Setup and run commands for Windows (the `Makefile` covers macOS and Linux) |
@@ -118,7 +139,8 @@ Read [`CLAUDE.md`](CLAUDE.md) before changing the UI. It covers the design token
 
 - [x] Prototype UI
 - [x] Postgres schema and seed script
-- [ ] Feed importer, starting with a sample AvantLink-format CSV
+- [x] Feed importer, tested on sample CSVs
+- [ ] Daily import job
 - [ ] Product matching across retailers
 - [ ] API (FastAPI)
 - [ ] UI reading from the API instead of sample data
