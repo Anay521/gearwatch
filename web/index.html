@@ -63,7 +63,7 @@ nav .top[aria-expanded=true],nav .top.on{border-bottom-color:var(--green);color:
 <style>
 main{padding:0 0 56px}
 /* Forest header. The scene is daylight in both themes, so its text colors are fixed. */
-.hero{position:relative;margin:0 calc(50% - 50vw) 20px;min-height:clamp(220px,19vw,290px);background:var(--sky);color:#0c3a20;overflow:hidden}
+.hero{position:relative;margin:0 calc(50% - 50vw) 20px;min-height:clamp(220px,19vw,340px);background:var(--sky);color:#0c3a20;overflow:hidden}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%}
 .hero .wrap{position:relative;padding-top:24px}
 .hero .crumb,.hero .crumb a{color:#1d4a30}
@@ -372,7 +372,7 @@ function scene(k,slim){
   let g;
   if(slim)g=trees(r,44,24,30,34,far,draw)+trees(r,48,24,36,58,near,draw)+'<path d="M0 44h1440v6H0z" fill="#0f8a43"/>';
   else{
-    g=k==='climb'?'<path d="M560 300L800 120l70 50 170-140 130 110 80-50 190 170v40z" fill="#8fb6d6"/><path d="M1040 30l-68 56 34-6 26 18 30-20 38 16z" fill="#fff"/><path d="M1250 90l-46 29 28 2 18 14 22-12 24-2z" fill="#fff"/>'
+    g=k==='climb'?'<g transform="translate(0 24)"><path d="M560 300L800 120l70 50 170-140 130 110 80-50 190 170v40z" fill="#8fb6d6"/><path d="M1040 30l-68 56 34-6 26 18 30-20 38 16z" fill="#fff"/><path d="M1250 90l-46 29 28 2 18 14 22-12 24-2z" fill="#fff"/></g>'
       :`<circle cx="${k==='camp'?860:930}" cy="92" r="44" fill="#ffc928"/>`;
     g+='<path d="M0 238C240 196 420 236 700 206S1200 150 1440 176V300H0z" fill="'+(leaf?'#d6ec8f':'#b5ebb9')+'"/>';
     g+=trees(r,240,34,130,40,far,draw);
