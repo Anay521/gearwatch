@@ -1,4 +1,7 @@
-# Gearwatch
+# PriceCrux
+
+The site was called Gearwatch until December 2026. The repo, database and Docker names and the `gw-` localStorage keys
+keep the old name on purpose, so local setups and saved alerts still work.
 
 Price comparison and price-history site for outdoor gear (Camp & Hike, Climb, Run).
 Shows the cheapest price across retailers, a 6-month price chart, a buy/wait verdict,
@@ -6,7 +9,7 @@ size-specific price alerts, and links to related REI Expert Advice articles.
 
 ## Current state
 
-- **Prototype UI:** a single file, `web/index.html` (HTML + CSS + vanilla JS, no build step).
+- **Prototype UI:** `web/index.html` (HTML + CSS + vanilla JS, no build step) plus photos in `web/img/`.
   It still generates its own sample data in the browser.
 - **Database (done, roadmap step 2):** Postgres schema in `db/schema.sql`. `db/seed.py` loads
   the catalog from `data/*.json` plus 180 days of deterministic sample prices.
@@ -46,7 +49,8 @@ google-chrome --headless=new --window-size=1280,1500 --screenshot=shot.png "file
 
 | Hash | View |
 |---|---|
-| `#` | Home: best deals across all categories |
+| `#` | Home: photo tiles, shop by gear, 8 biggest price drops |
+| `#deals` | Price drops: every product, biggest discount first |
 | `#climb`, `#camp`, `#run` | Top-level category |
 | `#climb--climbing-shoes` | Subcategory (`slug()` of the REI subcategory name) |
 | `#p-<id>` | Product page |
@@ -88,9 +92,11 @@ Derived per product: `low[]` (cheapest across retailers per day), `now`, `min`, 
   and update the "checked" date on `#memberships`.
 - Rewards are later store credit. Show them as "after rewards"; never fold them into `now`,
   `low[]`, the verdict or alerts.
-- eBay's new listings count like any store. Used listings (`used`) are shown separately and never
-  set the lowest price, verdict or alerts. No used listings for harnesses, ropes, helmets or hardware.
-  They are prototype-only: `db/seed.py` loads eBay as new.
+- eBay has its own box on the product page (`p.ebay` new, `p.used` used). It is not in `p.shops`, so it never
+  sets the lowest price, verdict or alerts. No used listings for harnesses, ropes, helmets or hardware.
+  This split is prototype-only: `db/seed.py` still loads eBay as a normal store.
+- `SKIP` leaves Amazon and Running Warehouse off the page. They are still in `data/retailers.json`.
+- Store links (`URLS`) open store home pages until feeds supply product links.
 
 ## Categories
 
@@ -118,7 +124,8 @@ Cycle and Water are out of scope.
 ## Design system
 
 The style is clean retail, like REI and Backcountry, with shadcn-style components.
-Bright and mostly white. Color comes from the forest headers, green controls and category icons.
+Bright and mostly white. Color comes from real outdoor photos and green controls.
+This is the approved Gear shop design.
 Light theme only.
 
 ### Tokens
@@ -132,34 +139,38 @@ Light theme only.
 --green: #117a3a   /* primary buttons, selected states, chart line; text on it is --bg */
 --sale:  #d11f1f   /* sale prices ONLY */
 --sun:   #ffc928                        /* 6-mo low marker */
---campi / --climbi / --runi             /* icon colors: green, blue, amber; image wells stay white */
+--deep:  #0f4a26   /* top bar */
+--mint:  #e6f6ea   /* good-time-to-buy box, chosen size */
+--edge:  #6d8576   /* search box and size button borders */
 ```
 
+- **Headings:** h1 and h2 use Archivo 800.
 - **Font:** Geist, weights 400/500/600/700. Headings 600 with letter-spacing −0.02em.
   Body text 16px; nothing smaller than 13px.
 - **Radius:** inputs and buttons 8–10px, cards and image wells 12px, filter chips 999px.
 - **Borders:** 1px `--line`. Shadows only on hover or overlays, and soft
   (e.g. `0 12px 24px -14px rgba(0,0,0,.25)`).
-- **Icons:** line icons in a 48×48 viewBox, stroke 1.5, round joins (Hugeicons style),
-  `currentColor`.
+- **Photos:** real photos, not drawings or icons. `web/img/p-<id>.jpg` per product and `web/img/<category>-<n>.jpg`
+  for articles. Keep the "Example photo" label until a feed supplies the exact product's photo. Record every
+  new photo in `web/img/SOURCES.md`.
 - **Motion:** 150–350ms, `cubic-bezier(.2,.8,.2,1)`. View fade-up, mega-menu drop,
   card lift on hover, chart line draws in. Everything is disabled under
   `prefers-reduced-motion`.
-- **Header:** sticky with frosted backdrop (`backdrop-filter: blur(14px)`).
-- **Forest headers:** `hero(kind, crumb, title)` draws a full-width SVG tree scene from a fixed seed.
-  Home, alerts and memberships use sunny pines, Camp & Hike a lake and tent, Climb snowy peaks, Run
-  leafy trees and a trail. Product pages get a slim treeline so the price stays high on the page.
-  The sky is always white. Trees stay low on the left, behind the title.
-- **Do not add:** gradients, accent colors beyond the tokens, emoji, illustrations outside the headers, colored left-border "callout" cards, pill badges for
+- **Header:** sticky with frosted backdrop (`backdrop-filter: blur(14px)`). On phones it scrolls away.
+- **Page headers:** `hero(category, crumb, title)` puts the title on white with a photo beside it (`HERO` maps
+  category to photo). Product pages have none, so the price stays high on the page.
+- **Do not add:** gradients, accent colors beyond the tokens, emoji, drawn illustrations, colored left-border "callout" cards, pill badges for
   every status.
 
 ### Components
 
-- **Product tile:** image well → brand (mute) → name → price (sale red if > 3% off) →
-  "Compare at" → deal line.
-- **Product page:** image | info column (price, verdict box, size chips, store table,
-  alert form) → Price history (segmented 30/90/180-day control + chart + 4 facts + notes)
-  → Related articles → More in subcategory.
+- **Product tile:** photo → brand → name → price (sale red, old price and % off if > 3% off) → lowest store and
+  store count → verdict line.
+- **Home gear tiles:** `GEAR` lists subcategories, each with a photo at `web/img/gear-<slug>.jpg`.
+- **Product page:** photo | info column (price, verdict box, size buttons, store button, alert button) → Compare
+  stores (table with a Visit button per row, then the eBay box) → Price alert → Six-month price history
+  (segmented 30/90/180-day control, chart from zero, 4 facts, notes) → Related articles → More in subcategory.
+  The big price, discount, store and verdict follow the chosen size.
 - **Segmented control:** soft track; the active segment is white with a 1px shadow.
 
 ### Accessibility
@@ -171,7 +182,7 @@ Light theme only.
 ## Motion libraries
 
 When adding motion, pick a library deliberately and say exactly how the motion should behave
-(trigger, duration, easing, distance). Don't just ask for "make it premium." Gearwatch is a
+(trigger, duration, easing, distance). Don't just ask for "make it premium." PriceCrux is a
 shopping tool, so motion should help people scan and compare, never slow them down.
 
 **Use**
