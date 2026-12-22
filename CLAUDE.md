@@ -118,21 +118,21 @@ Cycle and Water are out of scope.
 ## Design system
 
 The style is clean retail, like REI and Backcountry, with shadcn-style components.
-Bright and outdoorsy: fresh greens, category tints and forest headers.
+Bright and mostly white. Color comes from the forest headers, green controls and category icons.
+Light theme only.
 
 ### Tokens
 
 ```css
---bg:    light-dark(#fff,    #10261b)
---ink:   light-dark(#14261b, #eefaf1)   /* text */
---mute:  light-dark(#4d6155, #a9c7b4)   /* secondary text, brand names */
---line:  light-dark(#d5e8da, #2a4a38)   /* all borders and rules */
---soft:  light-dark(#effaf1, #173325)   /* hover fills, footer, ticked cards */
---green: light-dark(#117a3a, #6fe39a)   /* top bar, primary buttons, selected states, chart line; text on it is --bg */
---sale:  light-dark(#d11f1f, #ff9a90)   /* sale prices ONLY */
+--bg:    #fff
+--ink:   #14261b   /* text */
+--mute:  #4d6155   /* secondary text, brand names */
+--line:  #e2ebe4   /* all borders and rules */
+--soft:  #f6fbf7   /* hover fills, segmented control */
+--green: #117a3a   /* primary buttons, selected states, chart line; text on it is --bg */
+--sale:  #d11f1f   /* sale prices ONLY */
 --sun:   #ffc928                        /* 6-mo low marker */
---camp / --climb / --run                /* image-well tints: green, sky blue, sun yellow */
---campi / --climbi / --runi             /* icon color on each tint */
+--campi / --climbi / --runi             /* icon colors: green, blue, amber; image wells stay white */
 ```
 
 - **Font:** Geist, weights 400/500/600/700. Headings 600 with letter-spacing −0.02em.
@@ -149,7 +149,7 @@ Bright and outdoorsy: fresh greens, category tints and forest headers.
 - **Forest headers:** `hero(kind, crumb, title)` draws a full-width SVG tree scene from a fixed seed.
   Home, alerts and memberships use sunny pines, Camp & Hike a lake and tent, Climb snowy peaks, Run
   leafy trees and a trail. Product pages get a slim treeline so the price stays high on the page.
-  Scenes are daylight in both themes, with fixed dark text. Trees stay low on the left, behind the title.
+  The sky is always white. Trees stay low on the left, behind the title.
 - **Do not add:** gradients, accent colors beyond the tokens, emoji, illustrations outside the headers, colored left-border "callout" cards, pill badges for
   every status.
 

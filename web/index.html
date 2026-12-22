@@ -4,13 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gearwatch</title>
-<meta name="claude:search" content="A prototype outdoor gear price comparison store for camp and hike, climbing and running gear, laid out like the REI or Backcountry websites. You browse REI-style categories, open a product to compare retailer prices by size, including eBay and Amazon, tick the store memberships you have to see prices after rewards, see a price history chart with a buy-or-wait verdict, set price alerts, and read linked REI Expert Advice articles. Bright retail design in fresh green, with illustrated forest headers. Uses sample prices.">
+<meta name="claude:search" content="A prototype outdoor gear price comparison store for camp and hike, climbing and running gear, laid out like the REI or Backcountry websites. You browse REI-style categories, open a product to compare retailer prices by size, including eBay and Amazon, tick the store memberships you have to see prices after rewards, see a price history chart with a buy-or-wait verdict, set price alerts, and read linked REI Expert Advice articles. Bright white retail design with green accents and illustrated forest headers. Uses sample prices.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10261b);--ink:light-dark(#14261b,#eefaf1);--mute:light-dark(#4d6155,#a9c7b4);--line:light-dark(#d5e8da,#2a4a38);--soft:light-dark(#effaf1,#173325);--green:light-dark(#117a3a,#6fe39a);--sale:light-dark(#d11f1f,#ff9a90);--sun:#ffc928;
---camp:light-dark(#dcf6e0,#1c4a30);--climb:light-dark(#d9f0fd,#17405a);--run:light-dark(#fff0c2,#524113);--campi:light-dark(#117a3a,#8cf0b0);--climbi:light-dark(#0a6494,#8fd6ff);--runi:light-dark(#8f4e00,#ffd766)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#14261b;--mute:#4d6155;--line:#e2ebe4;--soft:#f6fbf7;--green:#117a3a;--sale:#d11f1f;--sun:#ffc928;
+--campi:#117a3a;--climbi:#0a6494;--runi:#8f4e00}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{line-height:1.12;margin:0;font-weight:600;letter-spacing:-.02em}
@@ -26,7 +25,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 <body>
 
 <style>
-.util{background:var(--green);font-size:13px;color:var(--bg);text-align:center;padding:6px 12px}
+.util{border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);text-align:center;padding:6px 12px}
 .hdr{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
 .bar{border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;align-items:center;gap:16px 24px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
@@ -34,7 +33,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .logo svg{width:24px;height:28px;margin-right:6px;fill:var(--green)}
 .logo span{color:var(--green)}
 .find{flex:1 1 280px;display:flex}
-.find input{flex:1;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);transition:border-color .2s,box-shadow .2s,background .2s}
+.find input{flex:1;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);transition:border-color .2s,box-shadow .2s,background .2s}
 .find input:focus{outline:0;background:var(--bg);border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 8%,transparent)}
 .alink{min-height:44px;display:flex;align-items:center;gap:6px;text-decoration:none;font-weight:600}
 .alink b{background:var(--green);color:var(--bg);border-radius:10px;font-size:12px;padding:0 7px;line-height:20px}
@@ -62,8 +61,8 @@ nav .top[aria-expanded=true],nav .top.on{border-bottom-color:var(--green);color:
 
 <style>
 main{padding:0 0 56px}
-/* Forest header. The scene is daylight in both themes, so its text colors are fixed. */
-.hero{position:relative;margin:0 calc(50% - 50vw) 20px;min-height:clamp(220px,19vw,340px);background:var(--sky);color:#0c3a20;overflow:hidden}
+/* Forest header: a white sky, so the color comes from the trees. */
+.hero{position:relative;margin:0 calc(50% - 50vw) 20px;min-height:clamp(220px,19vw,340px);color:#0c3a20;overflow:hidden}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%}
 .hero .wrap{position:relative;padding-top:24px}
 .hero .crumb,.hero .crumb a{color:#1d4a30}
@@ -88,8 +87,8 @@ main{padding:0 0 56px}
 .tools select{min-height:40px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 20px}
 .tile{text-decoration:none;display:flex;flex-direction:column;gap:2px}
-.pic{aspect-ratio:1;background:var(--soft);border:1px solid transparent;border-radius:12px;display:grid;place-items:center;margin-bottom:10px;overflow:hidden}
-.pic.camp{background:var(--camp);color:var(--campi)}.pic.climb{background:var(--climb);color:var(--climbi)}.pic.run{background:var(--run);color:var(--runi)}
+.pic{aspect-ratio:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;margin-bottom:10px;overflow:hidden}
+.pic.camp{color:var(--campi)}.pic.climb{color:var(--climbi)}.pic.run{color:var(--runi)}
 .pic svg{width:42%;height:42%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .tile:hover .pic svg{transform:scale(1.08) translateY(-2px)}
 .tile:hover .pic{border-color:currentColor}
@@ -169,7 +168,7 @@ td.out{color:var(--mute)}
 tr.usedh td{font-size:14px;color:var(--mute);font-weight:600;padding-top:18px}
 .mems{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin-top:20px}
 .mem{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:14px 18px 10px;transition:border-color .2s}
-.mem:has(input:checked){border-color:var(--green);background:var(--soft)}
+.mem:has(input:checked){border-color:var(--green)}
 .mem label{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;font-size:18px;cursor:pointer}
 .mem input{width:20px;height:20px;margin:0;accent-color:var(--green)}
 .mem ul{margin:4px 0 8px;padding-left:20px;font-size:15px}
@@ -183,7 +182,7 @@ tr.usedh td{font-size:14px;color:var(--mute);font-weight:600;padding-top:18px}
 </style>
 
 <style>
-footer{border-top:1px solid var(--line);background:var(--soft);padding:28px 0 36px;font-size:15px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:28px 0 36px;font-size:15px;color:var(--mute)}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 footer b{display:block;color:var(--ink);margin-bottom:4px}
 </style>
@@ -358,7 +357,6 @@ const $=id=>document.getElementById(id);
 const pine=(x,y,h,c)=>{const w=h*.24,t=y-h;
   return `<path d="M${x-h*.03} ${y-h*.12}h${h*.06}v${h*.14}h${-h*.06}z" fill="#7a4a22"/>`+[[0,.42,.55],[.2,.68,.8],[.42,.93,1]].map(([a,b,k])=>`<path d="M${x} ${t+h*a}L${x+w*k} ${t+h*b}H${x-w*k}z" fill="${c}"/>`).join('')};
 const leafy=(x,y,h,c)=>`<path d="M${x-h*.035} ${y-h*.5}h${h*.07}v${h*.52}h${-h*.07}z" fill="#8a5528"/><g fill="${c}"><circle cx="${x}" cy="${y-h*.74}" r="${h*.26}"/><circle cx="${x-h*.19}" cy="${y-h*.55}" r="${h*.2}"/><circle cx="${x+h*.19}" cy="${y-h*.55}" r="${h*.2}"/></g>`;
-const SKY={home:'#c9efff',camp:'#d3f4ec',climb:'#c4e6ff',run:'#fff0b8'};
 // A row of trees that grows taller to the right, leaving the sky behind the title clear.
 function trees(r,y,lo,hi,gap,cols,draw,skip){
   let o='';for(let x=-10+r()*gap;x<1460;x+=gap*(.6+r()*.8)){const h=(lo+(hi-lo)*(x/1440)**2)*(.75+r()*.4),c=cols[Math.floor(r()*cols.length)];if(!skip||x<skip[0]||x>skip[1])o+=draw(x,y,h,c)}
@@ -372,7 +370,7 @@ function scene(k,slim){
   let g;
   if(slim)g=trees(r,44,24,30,34,far,draw)+trees(r,48,24,36,58,near,draw)+'<path d="M0 44h1440v6H0z" fill="#0f8a43"/>';
   else{
-    g=k==='climb'?'<g transform="translate(0 24)"><path d="M560 300L800 120l70 50 170-140 130 110 80-50 190 170v40z" fill="#8fb6d6"/><path d="M1040 30l-68 56 34-6 26 18 30-20 38 16z" fill="#fff"/><path d="M1250 90l-46 29 28 2 18 14 22-12 24-2z" fill="#fff"/></g>'
+    g=k==='climb'?'<g transform="translate(0 24)"><path d="M560 300L800 120l70 50 170-140 130 110 80-50 190 170v40z" fill="#7ba8cc"/><path d="M1040 30l-68 56 34-6 26 18 30-20 38 16z" fill="#d9eaf7"/><path d="M1250 90l-46 29 28 2 18 14 22-12 24-2z" fill="#d9eaf7"/></g>'
       :`<circle cx="${k==='camp'?860:930}" cy="92" r="44" fill="#ffc928"/>`;
     g+='<path d="M0 238C240 196 420 236 700 206S1200 150 1440 176V300H0z" fill="'+(leaf?'#d6ec8f':'#b5ebb9')+'"/>';
     g+=trees(r,240,34,130,40,far,draw);
@@ -386,7 +384,7 @@ function scene(k,slim){
   }
   return scenes[key]=`<svg viewBox="0 0 1440 ${slim?48:300}" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${g}</svg>`;
 }
-const hero=(k,crumb,title)=>`<div class="hero ${title?'':'slim'}" style="--sky:${SKY[k]}">${scene(k,title?'':'slim')}<div class="wrap"><div class="crumb">${crumb}</div>${title?`<h1>${title}</h1>`:''}</div></div>`;
+const hero=(k,crumb,title)=>`<div class="hero ${title?'':'slim'}">${scene(k,title?'':'slim')}<div class="wrap"><div class="crumb">${crumb}</div>${title?`<h1>${title}</h1>`:''}</div></div>`;
 
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
