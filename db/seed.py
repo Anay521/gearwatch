@@ -1,4 +1,4 @@
-"""Load the Gearwatch catalog into Postgres and (optionally) fill it with sample price history.
+"""Load the PriceCrux catalog into Postgres and (optionally) fill it with sample price history.
 
 Usage:
     python db/seed.py                 # catalog + 180 days of SAMPLE prices

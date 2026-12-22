@@ -1,4 +1,4 @@
--- Gearwatch database schema (PostgreSQL 14+)
+-- PriceCrux database schema (PostgreSQL 14+)
 -- Run: psql "$DATABASE_URL" -f db/schema.sql
 -- Safe to re-run: drops and recreates everything.
 

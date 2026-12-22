@@ -1,4 +1,4 @@
-# Gearwatch
+# PriceCrux
 
 Compare outdoor gear prices across retailers, see 6-month price history, and know whether to buy now or wait.
 Categories follow REI's menu: Camp & Hike, Climb, Run.

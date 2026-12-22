@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gearwatch</title>
-<meta name="claude:search" content="A prototype outdoor gear price comparison store for camp and hike, climbing and running gear, laid out like the REI or Backcountry websites. You browse REI-style categories, open a product to compare store prices by size, see eBay listings separately, tick the store memberships you have to see prices after rewards, see a price history chart with a buy-or-wait verdict, set price alerts, and read linked REI Expert Advice articles. Bright white retail design with green accents and outdoor photos. Uses sample prices.">
+<title>PriceCrux: outdoor gear price history</title>
+<meta name="claude:search" content="PriceCrux, a prototype outdoor gear price comparison store for camp and hike, climbing and running gear, laid out like the REI or Backcountry websites. You browse REI-style categories, open a product to compare store prices by size, see eBay listings separately, tick the store memberships you have to see prices after rewards, see a price history chart with a buy-or-wait verdict, set price alerts, and read linked REI Expert Advice articles. Bright white retail design with green accents and outdoor photos. Uses sample prices.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -58,7 +58,7 @@ nav .top[aria-expanded=true],nav .top.on{border-bottom-color:var(--green)}
 </style>
 <div class="util">Prototype: prices, stock and price history are sample data. Articles link to real REI Expert Advice pages.</div>
 <header class="hdr"><div class="bar"><div class="wrap">
-  <a class="logo" href="#"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 0l7 9h-3l5 7h-4l6 8h-9v4h-4v-4H1l6-8H3l5-7H5z"/></svg>GEARWATCH</a>
+  <a class="logo" href="#"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 0l7 9h-3l5 7h-4l6 8h-9v4h-4v-4H1l6-8H3l5-7H5z"/></svg>PRICECRUX</a>
   <form class="find" id="findf" role="search"><input id="q" type="search" placeholder="Search for gear" aria-label="Search for gear" autocomplete="off"><button class="btn" type="submit">Search</button></form>
   <a class="alink" href="#memberships">Memberships <b id="mcount">0</b></a>
   <a class="alink" href="#alerts">Alerts <b id="acount">0</b></a>
@@ -232,7 +232,7 @@ footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr
 footer b{display:block;color:var(--ink);margin-bottom:4px}
 </style>
 <footer><div class="wrap">
-  <div><b>Gearwatch</b>Compares gear prices across retailers and tracks price history so you know when to buy.</div>
+  <div><b>PriceCrux</b>Outdoor gear price history. Compares gear prices across retailers and tracks price history so you know when to buy.</div>
   <div><b>About this prototype</b>Prices and stock are generated sample data. A live version would use retailer affiliate feeds.</div>
   <div><b>Articles</b>Related reading links to REI Expert Advice on rei.com.</div>
   <div><b>Photos</b>From Unsplash. Product photos show similar gear, not the exact item.</div>
@@ -432,7 +432,7 @@ function homeView(){
   ${guide('run-0','A runner on a forest trail','Choosing trail shoes','How grip, cushioning and fit differ.','trailshoes')}</div>
   <div class="sec"><h2>Shop by gear</h2><div class="gear">${GEAR.map(t=>`<a href="#${key(t)}--${slug(t)}"><img src="img/gear-${slug(t)}.jpg" alt="">${t}</a>`).join('')}</div></div>
   <div class="sec"><div class="shead"><h2>Biggest price drops</h2><a href="#deals">See all price drops</a></div><div class="grid four">${drops.map(tile).join('')}</div></div>
-  <div class="helps"><div class="wrap"><h2>How Gearwatch helps</h2><ul><li><b>Compare stores</b>One page shows every store’s price in your size.</li><li><b>Check the history</b>Six months of prices show if today is a good deal.</li><li><b>Set an alert</b>Name your price and size, then check here to see when a store hits it.</li></ul></div></div>`;
+  <div class="helps"><div class="wrap"><h2>How PriceCrux helps</h2><ul><li><b>Compare stores</b>One page shows every store’s price in your size.</li><li><b>Check the history</b>Six months of prices show if today is a good deal.</li><li><b>Set an alert</b>Name your price and size, then check here to see when a store hits it.</li></ul></div></div>`;
 }
 // The home page turns into search results as soon as there is something to search for.
 const browse=r=>r.v==='home'&&!st.q.trim()?homeView():catView(r);

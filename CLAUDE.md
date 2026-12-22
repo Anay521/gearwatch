@@ -1,4 +1,7 @@
-# Gearwatch
+# PriceCrux
+
+The site was called Gearwatch until December 2026. The repo, database and Docker names and the `gw-` localStorage keys
+keep the old name on purpose, so local setups and saved alerts still work.
 
 Price comparison and price-history site for outdoor gear (Camp & Hike, Climb, Run).
 Shows the cheapest price across retailers, a 6-month price chart, a buy/wait verdict,
@@ -179,7 +182,7 @@ Light theme only.
 ## Motion libraries
 
 When adding motion, pick a library deliberately and say exactly how the motion should behave
-(trigger, duration, easing, distance). Don't just ask for "make it premium." Gearwatch is a
+(trigger, duration, easing, distance). Don't just ask for "make it premium." PriceCrux is a
 shopping tool, so motion should help people scan and compare, never slow them down.
 
 **Use**
