@@ -67,13 +67,33 @@ nav .top[aria-expanded=true],nav .top.on{border-bottom-color:var(--green)}
 
 <style>
 main.wrap{padding-bottom:56px}
-/* Forest header: a white sky, so the color comes from the trees. */
-.hero{position:relative;margin:0 calc(50% - 50vw) 20px;min-height:clamp(220px,19vw,340px);color:#0c3a20;overflow:hidden}
-.hero>svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .wrap{position:relative;padding-top:24px}
-.hero .crumb,.hero .crumb a{color:#1d4a30}
-.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:700;max-width:14em;margin:0;overflow-wrap:anywhere}
-@media(max-width:820px){.hero{min-height:0}.hero .wrap{padding-top:16px;padding-bottom:128px}.hero>svg{top:auto;height:150px}}
+/* Page header: the title on white, with a photo beside it. */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center;margin-top:20px}
+.hero h1{font-size:clamp(32px,4.4vw,50px);overflow-wrap:anywhere}
+.hero img{display:block;width:100%;height:clamp(150px,17vw,220px);object-fit:cover;border-radius:14px}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}.hero img{height:130px}}
+.promos{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+.promo{flex:1 1 250px;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:14px;text-decoration:none;transition:border-color .2s}
+.promo:first-child{flex:2 1 480px}
+.promo:hover{border-color:var(--edge)}
+.promo img{display:block;width:100%;height:clamp(200px,26vw,330px);object-fit:cover}
+.promo div{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:20px 24px 24px}
+.promo h1{font-size:clamp(32px,3.6vw,46px)}
+.promo h2{font-size:24px}
+.promo p{margin:8px 0 16px}
+.promo .btn,.promo .go{margin-top:auto}
+.go{font-weight:700;text-decoration:underline}
+.gear{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.gear a{display:flex;flex-direction:column;gap:8px;text-align:center;text-decoration:none;font-weight:600;font-size:15px;line-height:1.3}
+.gear a:hover{text-decoration:underline}
+.gear img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+@media(max-width:900px){.gear{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.gear{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 16px}
+.shead a{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--green)}
+.helps{margin:56px calc(50% - 50vw) -56px;background:var(--deep);color:var(--bg);padding:36px 0 40px}
+.helps ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px 32px}
+.helps b{display:block;font-size:20px}
 #view:not(.still)>*{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
 .crumb{font-size:14px;color:var(--mute);margin-bottom:10px}
 .crumb a{color:var(--mute)}
@@ -93,13 +113,13 @@ main.wrap{padding-bottom:56px}
 .pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .tile:hover .pic img{transform:scale(1.04)}
 .eg{position:absolute;left:8px;bottom:8px;background:var(--bg);font-size:13px;line-height:1.3;border-radius:5px;padding:3px 7px}
-.tile .br{font-weight:600;font-size:14px;color:var(--mute)}
+.tile .br{font-weight:700;font-size:15px}
 .tile .nm{font-size:15px}
 .tile:hover .nm{text-decoration:underline}
-.price{font-weight:600;font-size:17px;margin-top:4px;font-variant-numeric:tabular-nums}
+.price{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-weight:700;font-size:20px;margin-top:4px;font-variant-numeric:tabular-nums}
 .price.sale{color:var(--sale)}
 .was{font-size:14px;color:var(--mute)}
-.was s{margin-left:2px}
+.price s{font-weight:400;font-size:15px;color:var(--mute)}
 .deal{font-size:14px;color:var(--mute)}
 .deal.buy{color:var(--green);font-weight:600}
 .empty{padding:40px 0;color:var(--mute)}
@@ -178,6 +198,8 @@ td.out{color:var(--mute)}
 @media(max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .notes{margin:16px 0 0;padding-left:20px}
 .notes li{margin:6px 0}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:820px){.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .grid.fit{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .arts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .art{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:0 18px 16px;overflow:hidden;text-decoration:none;transition:border-color .2s,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
@@ -364,34 +386,9 @@ const saveA=()=>{try{localStorage.setItem('gw-alerts2',JSON.stringify(alerts))}c
 const sameAlert=(id,size)=>a=>a.id===id&&a.size===size;
 const $=id=>document.getElementById(id);
 
-// Forest headers, drawn from a fixed seed so they never change between renders.
-const pine=(x,y,h,c)=>{const w=h*.24,t=y-h;
-  return `<path d="M${x-h*.03} ${y-h*.12}h${h*.06}v${h*.14}h${-h*.06}z" fill="#7a4a22"/>`+[[0,.42,.55],[.2,.68,.8],[.42,.93,1]].map(([a,b,k])=>`<path d="M${x} ${t+h*a}L${x+w*k} ${t+h*b}H${x-w*k}z" fill="${c}"/>`).join('')};
-const leafy=(x,y,h,c)=>`<path d="M${x-h*.035} ${y-h*.5}h${h*.07}v${h*.52}h${-h*.07}z" fill="#8a5528"/><g fill="${c}"><circle cx="${x}" cy="${y-h*.74}" r="${h*.26}"/><circle cx="${x-h*.19}" cy="${y-h*.55}" r="${h*.2}"/><circle cx="${x+h*.19}" cy="${y-h*.55}" r="${h*.2}"/></g>`;
-// A row of trees that grows taller to the right, leaving the sky behind the title clear.
-function trees(r,y,lo,hi,gap,cols,draw,skip){
-  let o='';for(let x=-10+r()*gap;x<1460;x+=gap*(.6+r()*.8)){const h=(lo+(hi-lo)*(x/1440)**2)*(.75+r()*.4),c=cols[Math.floor(r()*cols.length)];if(!skip||x<skip[0]||x>skip[1])o+=draw(x,y,h,c)}
-  return o.replace(/\d+\.\d+/g,n=>(+n).toFixed(1));
-}
-const scenes={};
-function scene(k){
-  if(scenes[k])return scenes[k];
-  const r=rng(hs(k)),leaf=k==='run',draw=leaf?leafy:pine;
-  const far=leaf?['#a8dc6a','#ffc94d']:['#7fd694','#93dfa4'],mid=leaf?['#6cc24a','#ffab2e','#8fd14f']:['#35b461','#48c072'],near=leaf?['#2f9e44','#f27f1b','#45b354']:['#0f8a43','#157a3f'];
-  let g=k==='climb'?'<g transform="translate(0 24)"><path d="M560 300L800 120l70 50 170-140 130 110 80-50 190 170v40z" fill="#7ba8cc"/><path d="M1040 30l-68 56 34-6 26 18 30-20 38 16z" fill="#d9eaf7"/><path d="M1250 90l-46 29 28 2 18 14 22-12 24-2z" fill="#d9eaf7"/></g>'
-    :`<circle cx="${k==='camp'?860:930}" cy="92" r="44" fill="#ffc928"/>`;
-  g+='<path d="M0 238C240 196 420 236 700 206S1200 150 1440 176V300H0z" fill="'+(leaf?'#d6ec8f':'#b5ebb9')+'"/>';
-  g+=trees(r,240,34,130,40,far,draw);
-  if(k==='camp')g+='<path d="M0 238h1440v62H0z" fill="#4cc3ea"/><path d="M620 252h150M840 262h110M430 256h90" stroke="#c9f2ff" stroke-width="3" stroke-linecap="round"/>';
-  g+=`<path d="M0 ${k==='camp'?276:252}C300 ${k==='camp'?262:236} 700 ${k==='camp'?282:262} 960 244S1300 232 1440 236V300H0z" fill="${leaf?'#9bd55a':'#66cd7f'}"/>`;
-  g+=trees(r,268,k==='camp'?18:36,170,62,mid,draw,k==='camp'?[950,1120]:null);
-  if(k==='camp')g+='<path d="M980 274l55-66 55 66z" fill="#ff7a2f"/><path d="M1035 208l55 66h26z" fill="#d95a14"/><path d="M1018 274l17-36 17 36z" fill="#7a2e08"/>';
-  if(leaf)g+='<path d="M560 300C700 270 960 288 1000 262S900 240 1010 232l26 2C950 246 1080 252 1060 272S860 286 800 300z" fill="#f6d59a"/>';
-  g+=`<path d="M0 284C360 270 900 296 1440 274V300H0z" fill="${leaf?'#45b354':'#157a3f'}"/>`;
-  g+=trees(r,296,34,205,120,near,draw,leaf?[540,1090]:k==='camp'?[930,1130]:null);
-  return scenes[k]=`<svg viewBox="0 0 1440 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${g}</svg>`;
-}
-const hero=(k,crumb,title)=>`<div class="hero">${scene(k)}<div class="wrap"><div class="crumb">${crumb}</div><h1>${title}</h1></div></div>`;
+// Page header photos by category; '' covers pages outside one.
+const HERO={camp:'camp-0',climb:'climb-1',run:'run-0','':'home-0'};
+const hero=(k,crumb,title)=>`<div class="hero"><div><div class="crumb">${crumb}</div><h1>${title}</h1></div><img src="img/${HERO[k]}.jpg" alt=""></div>`;
 
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
@@ -399,12 +396,12 @@ function route(){
   let m=h.match(/^p-(\d+)$/);if(m&&P[+m[1]])return{v:'prod',p:P[+m[1]]};
   m=h.match(/^(camp|climb|run)(?:--([a-z0-9-]+))?$/);
   if(m){const sub=m[2]?TAX[m[1]].find(s=>slug(s)===m[2]):'';return{v:'cat',c:m[1],s:sub||''}}
-  return{v:'cat',c:'',s:''};
+  return h==='deals'?{v:'cat',c:'',s:''}:{v:'home',c:'',s:''};
 }
 const TOPSUB=['Climbing Shoes','Tents','Backpacks']; // subcategories with their own link in the header
 function navBar(r){
   const link=(h,t,on)=>`<a class="top ${on?'on':''}" href="${h}">${t}</a>`;
-  $('nav').innerHTML=link('#','Price drops',r.v==='cat'&&!r.c)+Object.entries(CAT).map(([k,v])=>`<button class="top ${(r.c===k&&!TOPSUB.includes(r.s))||(r.p&&r.p.c===k)?'on':''}" data-c="${k}" aria-expanded="false" aria-controls="mega">${v}</button>`).join('')+TOPSUB.map(t=>{const k=Object.keys(TAX).find(c=>TAX[c].includes(t));return link(`#${k}--${slug(t)}`,t,r.s===t)}).join('');
+  $('nav').innerHTML=link('#deals','Price drops',r.v==='cat'&&!r.c)+Object.entries(CAT).map(([k,v])=>`<button class="top ${(r.c===k&&!TOPSUB.includes(r.s))||(r.p&&r.p.c===k)?'on':''}" data-c="${k}" aria-expanded="false" aria-controls="mega">${v}</button>`).join('')+TOPSUB.map(t=>{const k=Object.keys(TAX).find(c=>TAX[c].includes(t));return link(`#${k}--${slug(t)}`,t,r.s===t)}).join('');
 }
 function openMega(k){
   const open=$('mega').dataset.c===k&&!$('mega').hidden;
@@ -420,22 +417,36 @@ function tile(p){
   const sale=p.off>0.03,bn=bestNet(p.shops,p.now);
   return `<a class="tile" href="#p-${p.id}"><div class="pic">${photo(p)}<span class="eg">Example photo</span></div>
   <span class="br">${p.b}</span><span class="nm">${p.n}</span>
-  <span class="price ${sale?'sale':''}">${money(p.now)}</span>
-  ${sale?`<span class="was">Compare at <s>${money(p.m)}</s></span>`:''}
+  <span class="price ${sale?'sale':''}">${money(p.now)}${sale?` <s>${money(p.m)}</s> <span class="pct">${Math.round(p.off*100)}% off</span>`:''}</span>
+  <span class="was">Lowest at ${p.shops[0].s}, ${p.shops.length} store${p.shops.length===1?'':'s'}</span>
   ${bn?`<span class="was">${money(net(bn))} after ${bn.s} rewards</span>`:''}
-  <span class="deal ${p.sig==='buy'?'buy':''}">${atLow(p,p.now)?'6-month low price':SIG[p.sig][1]} · ${p.shops.length} store${p.shops.length===1?'':'s'}</span></a>`;
+  <span class="deal ${p.sig}">${atLow(p,p.now)?'6-month low price':SIG[p.sig][1]}</span></a>`;
 }
+// Gear types on the home page, each with a photo at img/gear-<slug>.jpg.
+const GEAR=['Climbing Shoes',"Men's Running Shoes","Women's Running Shoes",'Hiking','Backpacks','Tents','Sleeping Bags','Camp Kitchen'];
+function homeView(){
+  const drops=[...P].sort((a,b)=>b.off-a.off).slice(0,8),key=t=>Object.keys(TAX).find(c=>TAX[c].includes(t));
+  const guide=(img,alt,t,d,k)=>`<a class="promo" href="${EA+A[k][2]}" target="_blank" rel="noopener"><img src="img/${img}.jpg" alt="${alt}"><div><h2>${t}</h2><p>${d}</p><span class="go">Read it at REI ↗</span></div></a>`;
+  $('view').innerHTML=`<div class="promos"><a class="promo" href="#deals"><img src="img/home-0.jpg" alt="A trail through a meadow beside tall pines"><div><h1>Today’s best gear prices</h1><p>See which store is cheapest, and whether it’s worth waiting.</p><span class="btn">Shop price drops</span></div></a>
+  ${guide('climb-1','A climber on an overhanging rock','New to climbing?','What to know before your first climb.','startclimb')}
+  ${guide('run-0','A runner on a forest trail','Choosing trail shoes','How grip, cushioning and fit differ.','trailshoes')}</div>
+  <div class="sec"><h2>Shop by gear</h2><div class="gear">${GEAR.map(t=>`<a href="#${key(t)}--${slug(t)}"><img src="img/gear-${slug(t)}.jpg" alt="">${t}</a>`).join('')}</div></div>
+  <div class="sec"><div class="shead"><h2>Biggest price drops</h2><a href="#deals">See all price drops</a></div><div class="grid four">${drops.map(tile).join('')}</div></div>
+  <div class="helps"><div class="wrap"><h2>How Gearwatch helps</h2><ul><li><b>Compare stores</b>One page shows every store’s price in your size.</li><li><b>Check the history</b>Six months of prices show if today is a good deal.</li><li><b>Set an alert</b>Name your price and size, then check here to see when a store hits it.</li></ul></div></div>`;
+}
+// The home page turns into search results as soon as there is something to search for.
+const browse=r=>r.v==='home'&&!st.q.trim()?homeView():catView(r);
 function catView(r){
   const q=st.q.trim().toLowerCase();
   let list=P.filter(p=>(!r.c||p.c===r.c)&&(!r.s||p.s===r.s)&&(!q||[p.b,p.n,CAT[p.c],p.s,p.l].join(' ').toLowerCase().includes(q)));
   const S={deal:(a,b)=>(a.now/a.min)-(b.now/b.min)||b.off-a.off,off:(a,b)=>b.off-a.off,lo:(a,b)=>a.now-b.now,hi:(a,b)=>b.now-a.now};
   list.sort(S[st.sort]);
-  const title=q?`Results for "${esc(st.q)}"`:r.s||(r.c?CAT[r.c]:"Today's best gear deals");
-  const crumb=r.c?`<a href="#">Home</a> / ${r.s?`<a href="#${r.c}">${CAT[r.c]}</a> / ${r.s}`:CAT[r.c]}`:'Home';
+  const title=q?`Results for "${esc(st.q)}"`:r.s||(r.c?CAT[r.c]:'Price drops');
+  const crumb=r.c?`<a href="#">Home</a> / ${r.s?`<a href="#${r.c}">${CAT[r.c]}</a> / ${r.s}`:CAT[r.c]}`:`<a href="#">Home</a> / ${q?'Search':'Price drops'}`;
   const sideCats=r.c?[r.c]:Object.keys(CAT);
   const side=sideCats.map(k=>`<h2>${CAT[k]}</h2><ul>${r.c?`<li><a href="#${k}" class="${!r.s?'on':''}">All ${CAT[k]} <span>${P.filter(p=>p.c===k).length}</span></a></li>`:''}${TAX[k].map(s=>{const n=P.filter(p=>p.c===k&&p.s===s).length;return `<li><a href="#${k}--${slug(s)}" class="${r.s===s?'on':''} ${n?'':'none'}">${s} <span>${n}</span></a></li>`}).join('')}</ul>`).join('');
   const chips=r.c?`<div class="chips"><a href="#${r.c}" class="${!r.s?'on':''}">All</a>${TAX[r.c].map(s=>`<a href="#${r.c}--${slug(s)}" class="${r.s===s?'on':''}">${s}</a>`).join('')}</div>`:`<div class="chips">${Object.entries(CAT).map(([k,v])=>`<a href="#${k}">${v}</a>`).join('')}</div>`;
-  $('view').innerHTML=`${hero(r.c||'home',crumb,title)}<div class="cat">${chips}
+  $('view').innerHTML=`${hero(r.c,crumb,title)}<div class="cat">${chips}
   <div class="layout"><aside class="side">${side}</aside><section>
    <div class="tools"><span class="mute">${list.length} item${list.length===1?'':'s'}</span>
    <label>Sort by <select id="sort"><option value="deal">Best deal</option><option value="off">Biggest discount</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></label></div>
@@ -539,7 +550,7 @@ function draw(){
 }
 const ro=new ResizeObserver(draw);
 function alertView(){
-  $('view').innerHTML=`${hero('home','<a href="#">Home</a> / Price alerts','Price alerts')}
+  $('view').innerHTML=`${hero('','<a href="#">Home</a> / Price alerts','Price alerts')}
   <p class="mute">An alert is met when any store has your size in stock, new, at or below your target. Saved in this browser only.</p>
   ${alerts.length?alerts.map((a,i)=>{const p=P[a.id];if(!p)return'';const ok=p.shops.filter(x=>x.stock.includes(a.size)).sort((u,v)=>u.now-v.now);const hit=ok.find(x=>x.now<=a.target);
    return `<div class="al"><a class="pic" href="#p-${p.id}" aria-hidden="true" tabindex="-1">${photo(p)}</a><div><a href="#p-${p.id}"><b>${p.b}</b> ${p.n}</a><div class="mute">Size ${a.size} · target ${money(+a.target)}</div>
@@ -547,7 +558,7 @@ function alertView(){
    <button data-rm="${i}">Remove</button></div>`}).join(''):'<p class="empty">No alerts yet. Open a product, pick a size and set a target price.</p>'}`;
 }
 function memView(){
-  $('view').innerHTML=`${hero('home','<a href="#">Home</a> / Memberships','Your memberships')}
+  $('view').innerHTML=`${hero('','<a href="#">Home</a> / Memberships','Your memberships')}
   <p class="mute">Tick the ones you have. Store tables then show your shipping perks and the price after rewards. Saved in this browser only.</p>
   <div class="mems">${M.map(m=>`<div class="mem"><label><input type="checkbox" id="mem-${m.id}" data-m="${m.id}" ${st.mem.includes(m.id)?'checked':''}>${m.n}</label><div class="mute">${m.cost}</div><ul>${m.d.map(t=>`<li>${t}</li>`).join('')}</ul><a href="${m.u}" target="_blank" rel="noopener">See ${m.s} terms ↗</a></div>`).join('')}</div>
   <div class="sec"><h2>How this is counted</h2><ul class="notes"><li>Rewards are store credit for a later order. You still pay the full price today.</li><li>The lowest price, price history, buy or wait verdict and alerts all use the price you pay today.</li><li>Membership fees are not subtracted.</li><li>Terms were checked in December 2026 and can change. Prices are sample data.</li></ul></div>`;
@@ -555,16 +566,18 @@ function memView(){
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){
   const r=route();$('view').classList.remove('still');closeMega();navBar(r);$('acount').textContent=alerts.length;$('mcount').textContent=st.mem.length;
-  if(r.v==='prod')prodView(r.p);else if(r.v==='alerts')alertView();else if(r.v==='memberships')memView();else catView(r);
+  if(r.v==='prod')prodView(r.p);else if(r.v==='alerts')alertView();else if(r.v==='memberships')memView();else browse(r);
 }
 
-addEventListener('hashchange',()=>{st.q='';$('q').value='';render();scrollTo(0,0)});
+// Price drops opens with the biggest discounts first.
+const dealSort=()=>{if(location.hash==='#deals')st.sort='off'};
+addEventListener('hashchange',()=>{st.q='';dealSort();$('q').value='';render();scrollTo(0,0)});
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button.top');if(b)openMega(b.dataset.c)});
 $('mega').addEventListener('click',e=>{if(e.target.closest('a'))closeMega()});
 document.addEventListener('click',e=>{if(!e.target.closest('nav'))closeMega()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMega()});
 $('findf').addEventListener('submit',e=>{e.preventDefault();$('q').blur()});
-$('q').addEventListener('input',e=>{st.q=e.target.value;const r=route();if(r.v!=='cat'){history.replaceState(null,'',location.pathname+location.search);}catView(route())});
+$('q').addEventListener('input',e=>{st.q=e.target.value;const r=route();if(r.v!=='cat'&&r.v!=='home'){history.replaceState(null,'',location.pathname+location.search);}browse(route())});
 $('view').addEventListener('change',e=>{if(e.target.id==='sort'){st.sort=e.target.value;catView(route())}
   const id=e.target.dataset.m;if(id){st.mem=st.mem.filter(x=>x!==id);if(e.target.checked)st.mem.push(id);saveM();$('mcount').textContent=st.mem.length}
 });
@@ -591,7 +604,7 @@ $('view').addEventListener('submit',e=>{
   saveA();$('acount').textContent=alerts.length;btn.textContent=had?'Alert updated':'Alert set';
 });
 
-const start=d=>{if(d&&d.sort)st={...st,...d};$('q').value=st.q||'';render()};
+const start=d=>{if(d&&d.sort)st={...st,...d};else dealSort();$('q').value=st.q||'';render()};
 window.claude?.hot?.snapshot(()=>st);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }

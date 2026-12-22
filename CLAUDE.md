@@ -46,7 +46,8 @@ google-chrome --headless=new --window-size=1280,1500 --screenshot=shot.png "file
 
 | Hash | View |
 |---|---|
-| `#` | Home: best deals across all categories |
+| `#` | Home: photo tiles, shop by gear, 8 biggest price drops |
+| `#deals` | Price drops: every product, biggest discount first |
 | `#climb`, `#camp`, `#run` | Top-level category |
 | `#climb--climbing-shoes` | Subcategory (`slug()` of the REI subcategory name) |
 | `#p-<id>` | Product page |
@@ -120,8 +121,8 @@ Cycle and Water are out of scope.
 ## Design system
 
 The style is clean retail, like REI and Backcountry, with shadcn-style components.
-Bright and mostly white. Color comes from real outdoor photos and green controls. The product page and
-header use the approved Gear shop design; the home page still has the older drawn headers until it is rebuilt.
+Bright and mostly white. Color comes from real outdoor photos and green controls.
+This is the approved Gear shop design.
 Light theme only.
 
 ### Tokens
@@ -153,17 +154,16 @@ Light theme only.
   card lift on hover, chart line draws in. Everything is disabled under
   `prefers-reduced-motion`.
 - **Header:** sticky with frosted backdrop (`backdrop-filter: blur(14px)`). On phones it scrolls away.
-- **Forest headers:** `hero(kind, crumb, title)` draws a full-width SVG tree scene from a fixed seed.
-  Home, alerts and memberships use sunny pines, Camp & Hike a lake and tent, Climb snowy peaks, Run
-  leafy trees and a trail. Product pages have none.
-  The sky is always white. Trees stay low on the left, behind the title.
-- **Do not add:** gradients, accent colors beyond the tokens, emoji, illustrations outside the headers, colored left-border "callout" cards, pill badges for
+- **Page headers:** `hero(category, crumb, title)` puts the title on white with a photo beside it (`HERO` maps
+  category to photo). Product pages have none, so the price stays high on the page.
+- **Do not add:** gradients, accent colors beyond the tokens, emoji, drawn illustrations, colored left-border "callout" cards, pill badges for
   every status.
 
 ### Components
 
-- **Product tile:** image well → brand (mute) → name → price (sale red if > 3% off) →
-  "Compare at" → deal line.
+- **Product tile:** photo → brand → name → price (sale red, old price and % off if > 3% off) → lowest store and
+  store count → verdict line.
+- **Home gear tiles:** `GEAR` lists subcategories, each with a photo at `web/img/gear-<slug>.jpg`.
 - **Product page:** photo | info column (price, verdict box, size buttons, store button, alert button) → Compare
   stores (table with a Visit button per row, then the eBay box) → Price alert → Six-month price history
   (segmented 30/90/180-day control, chart from zero, 4 facts, notes) → Related articles → More in subcategory.

@@ -2,7 +2,7 @@
 
 Free photos from Unsplash under the [Unsplash License](https://unsplash.com/license) (commercial use allowed,
 credit optional), checked December 22, 2026. `p-<id>.jpg` is the photo for product `#p-<id>`; it shows similar
-gear, not the exact product, so the page labels it "Example photo". The rest illustrate articles.
+gear, not the exact product, so the page labels it "Example photo". The rest illustrate articles, categories and page headers.
 
 | File | Unsplash image |
 |---|---|
@@ -38,3 +38,12 @@ gear, not the exact product, so the page labels it "Example photo". The rest ill
 | `camp-0.jpg` | https://images.unsplash.com/photo-1774122251716-5ba9761be46c |
 | `camp-1.jpg` | https://images.unsplash.com/photo-1631740694409-580a251e4ab8 |
 | `camp-2.jpg` | https://images.unsplash.com/photo-1558123567-01c8e1aca56f |
+| `home-0.jpg` | https://images.unsplash.com/photo-1624648707534-f24d72e01b39 |
+| `gear-climbing-shoes.jpg` | https://images.unsplash.com/photo-1691616791156-5f0bf26cd35c |
+| `gear-mens-running-shoes.jpg` | https://images.unsplash.com/photo-1581888748626-2a3f240a6f9f |
+| `gear-womens-running-shoes.jpg` | https://images.unsplash.com/photo-1711466067057-d1bd10183924 |
+| `gear-hiking.jpg` | https://images.unsplash.com/photo-1696964904681-7ae16f82ceef |
+| `gear-backpacks.jpg` | https://images.unsplash.com/photo-1622260614927-208cfe3f5cfd |
+| `gear-tents.jpg` | https://images.unsplash.com/photo-1678736428852-7458e1d61fc6 |
+| `gear-sleeping-bags.jpg` | https://images.unsplash.com/photo-1623083617139-e455e92030e5 |
+| `gear-camp-kitchen.jpg` | https://images.unsplash.com/photo-1780394045542-ed157f4d18cd |
