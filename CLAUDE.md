@@ -118,18 +118,21 @@ Cycle and Water are out of scope.
 ## Design system
 
 The style is clean retail, like REI and Backcountry, with shadcn-style components.
-**Keep color to a minimum.**
+Bright and outdoorsy: fresh greens, category tints and forest headers.
 
 ### Tokens
 
 ```css
---bg:    light-dark(#fff,    #121212)
---ink:   light-dark(#1b1b1b, #ececec)   /* text, primary buttons, chart line */
---mute:  light-dark(#5f5f5f, #a3a3a3)   /* secondary text, brand names */
---line:  light-dark(#e3e3e3, #2c2c2c)   /* all borders and rules */
---soft:  light-dark(#f4f4f2, #1c1c1c)   /* image wells, hover fills, util bar */
---green: light-dark(#2d5a3d, #7fbf93)   /* logo accent, "good time to buy", 6-mo low marker */
---sale:  light-dark(#b3261e, #ff8a80)   /* sale prices ONLY */
+--bg:    light-dark(#fff,    #10261b)
+--ink:   light-dark(#14261b, #eefaf1)   /* text */
+--mute:  light-dark(#4d6155, #a9c7b4)   /* secondary text, brand names */
+--line:  light-dark(#d5e8da, #2a4a38)   /* all borders and rules */
+--soft:  light-dark(#effaf1, #173325)   /* hover fills, footer, ticked cards */
+--green: light-dark(#117a3a, #6fe39a)   /* top bar, primary buttons, selected states, chart line; text on it is --bg */
+--sale:  light-dark(#d11f1f, #ff9a90)   /* sale prices ONLY */
+--sun:   #ffc928                        /* 6-mo low marker */
+--camp / --climb / --run                /* image-well tints: green, sky blue, sun yellow */
+--campi / --climbi / --runi             /* icon color on each tint */
 ```
 
 - **Font:** Geist, weights 400/500/600/700. Headings 600 with letter-spacing −0.02em.
@@ -143,8 +146,11 @@ The style is clean retail, like REI and Backcountry, with shadcn-style component
   card lift on hover, chart line draws in. Everything is disabled under
   `prefers-reduced-motion`.
 - **Header:** sticky with frosted backdrop (`backdrop-filter: blur(14px)`).
-- **Do not add:** gradients beyond the subtle image-well radial, extra accent colors,
-  emoji, decorative illustrations, colored left-border "callout" cards, pill badges for
+- **Forest headers:** `hero(kind, crumb, title)` draws a full-width SVG tree scene from a fixed seed.
+  Home, alerts and memberships use sunny pines, Camp & Hike a lake and tent, Climb snowy peaks, Run
+  leafy trees and a trail. Product pages get a slim treeline so the price stays high on the page.
+  Scenes are daylight in both themes, with fixed dark text. Trees stay low on the left, behind the title.
+- **Do not add:** gradients, accent colors beyond the tokens, emoji, illustrations outside the headers, colored left-border "callout" cards, pill badges for
   every status.
 
 ### Components
