@@ -51,6 +51,7 @@ google-chrome --headless=new --window-size=1280,1500 --screenshot=shot.png "file
 | `#climb--climbing-shoes` | Subcategory (`slug()` of the REI subcategory name) |
 | `#p-<id>` | Product page |
 | `#alerts` | Price alerts |
+| `#memberships` | Store memberships the shopper has |
 
 Hashes are ASCII letters, digits and hyphens only.
 
@@ -79,6 +80,18 @@ Derived per product: `low[]` (cheapest across retailers per day), `now`, `min`, 
 - `wait`: now > 6-month average × 1.01
 - `fair`: everything else
 
+## Memberships and marketplaces
+
+- Memberships live in the `M` array in `web/index.html`; the shopper's picks are saved in
+  `localStorage` key `gw-members`. Not in the database yet.
+- Membership terms are real, not sample. Check the linked page before changing a rate or fee,
+  and update the "checked" date on `#memberships`.
+- Rewards are later store credit. Show them as "after rewards"; never fold them into `now`,
+  `low[]`, the verdict or alerts.
+- eBay's new listings count like any store. Used listings (`used`) are shown separately and never
+  set the lowest price, verdict or alerts. No used listings for harnesses, ropes, helmets or hardware.
+  They are prototype-only: `db/seed.py` loads eBay as new.
+
 ## Categories
 
 The category tree mirrors **REI's site menu** (checked Dec 2026). Keep names exactly as REI
@@ -105,18 +118,21 @@ Cycle and Water are out of scope.
 ## Design system
 
 The style is clean retail, like REI and Backcountry, with shadcn-style components.
-**Keep color to a minimum.**
+Bright and mostly white. Color comes from the forest headers, green controls and category icons.
+Light theme only.
 
 ### Tokens
 
 ```css
---bg:    light-dark(#fff,    #121212)
---ink:   light-dark(#1b1b1b, #ececec)   /* text, primary buttons, chart line */
---mute:  light-dark(#5f5f5f, #a3a3a3)   /* secondary text, brand names */
---line:  light-dark(#e3e3e3, #2c2c2c)   /* all borders and rules */
---soft:  light-dark(#f4f4f2, #1c1c1c)   /* image wells, hover fills, util bar */
---green: light-dark(#2d5a3d, #7fbf93)   /* logo accent, "good time to buy", 6-mo low marker */
---sale:  light-dark(#b3261e, #ff8a80)   /* sale prices ONLY */
+--bg:    #fff
+--ink:   #14261b   /* text */
+--mute:  #4d6155   /* secondary text, brand names */
+--line:  #e2ebe4   /* all borders and rules */
+--soft:  #f6fbf7   /* hover fills, segmented control */
+--green: #117a3a   /* primary buttons, selected states, chart line; text on it is --bg */
+--sale:  #d11f1f   /* sale prices ONLY */
+--sun:   #ffc928                        /* 6-mo low marker */
+--campi / --climbi / --runi             /* icon colors: green, blue, amber; image wells stay white */
 ```
 
 - **Font:** Geist, weights 400/500/600/700. Headings 600 with letter-spacing −0.02em.
@@ -130,8 +146,11 @@ The style is clean retail, like REI and Backcountry, with shadcn-style component
   card lift on hover, chart line draws in. Everything is disabled under
   `prefers-reduced-motion`.
 - **Header:** sticky with frosted backdrop (`backdrop-filter: blur(14px)`).
-- **Do not add:** gradients beyond the subtle image-well radial, extra accent colors,
-  emoji, decorative illustrations, colored left-border "callout" cards, pill badges for
+- **Forest headers:** `hero(kind, crumb, title)` draws a full-width SVG tree scene from a fixed seed.
+  Home, alerts and memberships use sunny pines, Camp & Hike a lake and tent, Climb snowy peaks, Run
+  leafy trees and a trail. Product pages get a slim treeline so the price stays high on the page.
+  The sky is always white. Trees stay low on the left, behind the title.
+- **Do not add:** gradients, accent colors beyond the tokens, emoji, illustrations outside the headers, colored left-border "callout" cards, pill badges for
   every status.
 
 ### Components
