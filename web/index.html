@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gearwatch</title>
-<meta name="claude:search" content="A prototype outdoor gear price comparison store for camp and hike, climbing and running gear, laid out like the REI or Backcountry websites. You browse REI-style categories, open a product to compare retailer prices by size, including eBay and Amazon, tick the store memberships you have to see prices after rewards, see a price history chart with a buy-or-wait verdict, set price alerts, and read linked REI Expert Advice articles. Bright white retail design with green accents and illustrated forest headers. Uses sample prices.">
+<meta name="claude:search" content="A prototype outdoor gear price comparison store for camp and hike, climbing and running gear, laid out like the REI or Backcountry websites. You browse REI-style categories, open a product to compare store prices by size, see eBay listings separately, tick the store memberships you have to see prices after rewards, see a price history chart with a buy-or-wait verdict, set price alerts, and read linked REI Expert Advice articles. Bright white retail design with green accents and outdoor photos. Uses sample prices.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#14261b;--mute:#4d6155;--line:#e2ebe4;--soft:#f6fbf7;--green:#117a3a;--sale:#d11f1f;--sun:#ffc928;
---campi:#117a3a;--climbi:#0a6494;--runi:#8f4e00}
+:root{color-scheme:light;--bg:#fff;--ink:#14261b;--mute:#4d6155;--line:#e2ebe4;--soft:#f6fbf7;--green:#117a3a;--sale:#d11f1f;--sun:#ffc928;--deep:#0f4a26;--mint:#e6f6ea;--edge:#6d8576}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{line-height:1.12;margin:0;font-weight:600;letter-spacing:-.02em}
+h1,h2{font-family:Archivo,Geist,Arial,sans-serif;font-weight:800}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 a{color:inherit}
 button,input,select{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:2px solid var(--green);outline-offset:2px}
@@ -25,23 +26,24 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 <body>
 
 <style>
-.util{border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);text-align:center;padding:6px 12px}
+.util{background:var(--deep);font-size:14px;color:var(--bg);text-align:center;padding:6px 12px}
 .hdr{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
 .bar{border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;align-items:center;gap:16px 24px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
 .logo{font-weight:700;font-size:22px;letter-spacing:-.03em;text-decoration:none;color:var(--ink);display:flex;align-items:center}
 .logo svg{width:24px;height:28px;margin-right:6px;fill:var(--green)}
-.logo span{color:var(--green)}
 .find{flex:1 1 280px;display:flex}
-.find input{flex:1;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);transition:border-color .2s,box-shadow .2s,background .2s}
-.find input:focus{outline:0;background:var(--bg);border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 8%,transparent)}
+.find input{flex:1;min-height:48px;padding:8px 16px;border:1px solid var(--edge);border-right:0;border-radius:10px 0 0 10px;background:var(--bg);}
+.find .btn{min-height:48px;border-radius:0 10px 10px 0}
 .alink{min-height:44px;display:flex;align-items:center;gap:6px;text-decoration:none;font-weight:600}
 .alink b{background:var(--green);color:var(--bg);border-radius:10px;font-size:12px;padding:0 7px;line-height:20px}
 nav{border-bottom:1px solid var(--line);position:relative}
 nav .wrap{display:flex;gap:4px;overflow-x:auto}
-nav .top{min-height:46px;padding:0 14px;border:0;border-bottom:2px solid transparent;background:none;font-weight:500;cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s;color:var(--mute)}
-nav .top:hover{color:var(--ink)}
-nav .top[aria-expanded=true],nav .top.on{border-bottom-color:var(--green);color:var(--ink)}
+nav #nav{padding:0 8px}
+nav .top{flex:none;display:flex;align-items:center;min-height:46px;padding:0 12px;border:0;border-bottom:3px solid transparent;background:none;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;transition:border-color .2s}
+nav .top:first-child{color:var(--sale)}
+nav .top:hover{border-bottom-color:var(--line)}
+nav .top[aria-expanded=true],nav .top.on{border-bottom-color:var(--green)}
 .mega{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -16px rgba(0,0,0,.18);z-index:20;animation:drop .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes drop{from{opacity:0;transform:translateY(-6px)}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
@@ -49,34 +51,34 @@ nav .top[aria-expanded=true],nav .top.on{border-bottom-color:var(--green);color:
 .mega a{display:block;padding:8px 10px;margin:0 -10px;border-radius:8px;text-decoration:none;transition:background .15s}
 .mega a:hover{background:var(--soft)}
 .mega a.all{font-weight:700;grid-column:1/-1}
+.mega{max-height:calc(100vh - 170px);overflow-y:auto}
+/* On phones the header scrolls away, so it never covers the prices. */
+@media(max-width:820px){.hdr{position:relative}.mega{max-height:none}.bar .wrap{gap:4px 10px;padding-bottom:6px}.logo{flex:1 0 auto;font-size:18px}.alink b{font-size:11px;padding:0 5px}.logo svg{width:20px;height:24px}.find{flex:1 0 100%;order:3}.alink{flex:none;min-height:48px;font-size:14px;gap:4px}}
+@media(max-width:374px){.logo{font-size:16px}.logo svg{margin-right:4px}.alink{font-size:13px}}
 </style>
 <div class="util">Prototype: prices, stock and price history are sample data. Articles link to real REI Expert Advice pages.</div>
 <header class="hdr"><div class="bar"><div class="wrap">
-  <a class="logo" href="#"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 0l7 9h-3l5 7h-4l6 8h-9v4h-4v-4H1l6-8H3l5-7H5z"/></svg>GEAR<span>WATCH</span></a>
-  <form class="find" id="findf" role="search"><input id="q" type="search" placeholder="Search for gear" aria-label="Search for gear" autocomplete="off"></form>
+  <a class="logo" href="#"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 0l7 9h-3l5 7h-4l6 8h-9v4h-4v-4H1l6-8H3l5-7H5z"/></svg>GEARWATCH</a>
+  <form class="find" id="findf" role="search"><input id="q" type="search" placeholder="Search for gear" aria-label="Search for gear" autocomplete="off"><button class="btn" type="submit">Search</button></form>
   <a class="alink" href="#memberships">Memberships <b id="mcount">0</b></a>
-  <a class="alink" href="#alerts">Price alerts <b id="acount">0</b></a>
+  <a class="alink" href="#alerts">Alerts <b id="acount">0</b></a>
 </div></div>
 <nav aria-label="Categories"><div class="wrap" id="nav"></div><div class="mega" id="mega" hidden></div></nav></header>
 
 <style>
-main{padding:0 0 56px}
+main.wrap{padding-bottom:56px}
 /* Forest header: a white sky, so the color comes from the trees. */
 .hero{position:relative;margin:0 calc(50% - 50vw) 20px;min-height:clamp(220px,19vw,340px);color:#0c3a20;overflow:hidden}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%}
 .hero .wrap{position:relative;padding-top:24px}
 .hero .crumb,.hero .crumb a{color:#1d4a30}
 .hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:700;max-width:14em;margin:0;overflow-wrap:anywhere}
-.hero.slim{min-height:0}
-.hero.slim .wrap{padding-top:12px;padding-bottom:50px}
-.hero.slim .crumb{margin:0}
-.hero.slim>svg{top:auto;height:48px}
-@media(max-width:820px){.hero{min-height:0}.hero:not(.slim) .wrap{padding-top:16px;padding-bottom:128px}.hero:not(.slim)>svg{top:auto;height:150px}}
-#view>*{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+@media(max-width:820px){.hero{min-height:0}.hero .wrap{padding-top:16px;padding-bottom:128px}.hero>svg{top:auto;height:150px}}
+#view:not(.still)>*{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
 .crumb{font-size:14px;color:var(--mute);margin-bottom:10px}
 .crumb a{color:var(--mute)}
 .layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;margin-top:20px}
-.side h2{font-size:15px;margin:0 0 8px}
+.side h2{font:600 15px Geist,system-ui,sans-serif;letter-spacing:0;margin:0 0 8px}
 .side ul{list-style:none;margin:0 0 20px;padding:0}
 .side a{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;margin:0 -10px;border-radius:8px;text-decoration:none;font-size:15px;transition:background .15s}
 .side a:hover{background:var(--soft)}
@@ -87,11 +89,10 @@ main{padding:0 0 56px}
 .tools select{min-height:40px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 20px}
 .tile{text-decoration:none;display:flex;flex-direction:column;gap:2px}
-.pic{aspect-ratio:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;margin-bottom:10px;overflow:hidden}
-.pic.camp{color:var(--campi)}.pic.climb{color:var(--climbi)}.pic.run{color:var(--runi)}
-.pic svg{width:42%;height:42%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.tile:hover .pic svg{transform:scale(1.08) translateY(-2px)}
-.tile:hover .pic{border-color:currentColor}
+.pic{position:relative;aspect-ratio:1;background:var(--soft);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .pic img{transform:scale(1.04)}
+.eg{position:absolute;left:8px;bottom:8px;background:var(--bg);font-size:13px;line-height:1.3;border-radius:5px;padding:3px 7px}
 .tile .br{font-weight:600;font-size:14px;color:var(--mute)}
 .tile .nm{font-size:15px}
 .tile:hover .nm{text-decoration:underline}
@@ -109,43 +110,64 @@ main{padding:0 0 56px}
 @media(max-width:820px){.chips{display:flex}}
 </style>
 <main class="wrap" id="view"></main>
+<div class="sr" id="live" role="status"></div>
 
 <style>
-.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:8px}
-@media(max-width:820px){.prod{grid-template-columns:minmax(0,1fr);gap:20px}}
-.prod .pic{margin:0}
-.prod .pic svg{width:34%;height:34%}
-.info .br{font-weight:700;color:var(--mute)}
-.info h1{font-size:clamp(26px,3.4vw,34px);margin:2px 0 12px}
-.info .price{font-size:26px}
-.verdict{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0}
-.verdict b{display:block;font-size:17px}
-.verdict.buy b{color:var(--green)}
-.verdict p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.prod{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:28px 48px;margin-top:14px;align-items:start}
+@media(max-width:820px){.prod{grid-template-columns:minmax(0,1fr)}}
+.prod .pic{margin:0;aspect-ratio:1.12;border-radius:14px}
+.crumb.trail{margin:16px 0 0;border:0}
+.info .br{font-weight:700}
+.info h1{font-size:clamp(30px,3.6vw,42px);margin:4px 0 14px;overflow-wrap:anywhere}
+.big{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-variant-numeric:tabular-nums}
+.big b{font-size:36px;line-height:1.2;letter-spacing:-.02em}
+.big b.sale{color:var(--sale)}
+.big s{font-size:18px;color:var(--mute)}
+.pct{background:var(--sale);color:var(--bg);font-size:14px;font-weight:700;border-radius:5px;padding:2px 7px}
+.verdict{border-radius:12px;padding:14px 16px;margin:18px 0;background:var(--soft)}
+.verdict b{display:block;font-size:18px}
+.verdict.buy{background:var(--mint)}
+.verdict.buy b{color:#0f6a32}
+.verdict p{margin:2px 0 0}
 .lbl{font-weight:700;font-size:15px;margin:18px 0 8px}
-.sizes{display:flex;flex-wrap:wrap;gap:8px}
-.sizes button{min-width:52px;min-height:44px;padding:0 10px;border:1px solid var(--line);background:var(--bg);border-radius:8px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.sizes button{min-height:50px;padding:0 6px;border:1px solid var(--edge);background:var(--bg);border-radius:8px;cursor:pointer;font-weight:500;transition:border-color .15s,background .15s,transform .1s}
 .sizes button:hover{border-color:var(--ink)}
 .sizes button:active{transform:scale(.96)}
-.sizes button[aria-pressed=true]{background:var(--green);color:var(--bg);border-color:var(--green);font-weight:600}
+.sizes button[aria-pressed=true]{background:var(--mint);border:2px solid var(--green);font-weight:700}
+.sizes button.gone{color:var(--mute);text-decoration:line-through}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.acts .btn{flex:2 1 200px;min-height:54px;font-size:17px}
+.acts .btn.line{flex:1 1 140px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}
-th{font-size:14px;color:var(--mute);font-weight:600}
-td.pr{font-weight:700;white-space:nowrap}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
+th{font-size:14px;font-weight:600}
+thead th{border-bottom:2px solid var(--ink)}
+tbody tr:last-child td{border-bottom:0}
+td.st{font-weight:600}
+td.now{white-space:nowrap}
+@media(max-width:560px){th,td{padding:12px 5px}}
+td.pr{font-weight:700;font-size:18px;white-space:nowrap}
 tr.best td.pr{color:var(--sale)}
 td.out{color:var(--mute)}
 .alertf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .alertf input{width:130px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
-.btn{min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--green);color:var(--bg);font-weight:600;cursor:pointer;transition:opacity .15s,transform .1s}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--green);color:var(--bg);font-weight:600;cursor:pointer;transition:opacity .15s,transform .1s}
+.btn.line{background:var(--bg);color:var(--green);border:1px solid var(--green)}
+.btn.sm{padding:0 14px;border-radius:8px;font-size:15px;white-space:nowrap}
 .btn:hover{opacity:.88}.btn:active{transform:scale(.98)}
-.sec{margin-top:40px;border-top:1px solid var(--line);padding-top:24px}
-.sec h2{font-size:24px;margin-bottom:12px}
+.sec{margin-top:44px}
+.sec h2{font-size:clamp(24px,2.4vw,28px);margin-bottom:12px}
+.ebay{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.ebay>div{flex:1 1 300px}
+.ebay p{margin:4px 0 0}
 .rangewrap{margin-bottom:10px}
 .range{display:inline-flex;gap:2px;padding:3px;background:var(--soft);border:1px solid var(--line);border-radius:10px}
-.range button{min-height:34px;padding:0 12px;border:0;background:none;border-radius:7px;cursor:pointer;font-size:14px;color:var(--mute);transition:background .15s,color .15s}
+.range button{min-height:44px;padding:0 12px;border:0;background:none;border-radius:7px;cursor:pointer;font-size:14px;color:var(--mute);transition:background .15s,color .15s}
 .range button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .chart{position:relative}
 .chart svg{display:block;width:100%;height:260px;touch-action:pan-y}
+.still .chart .line{animation:none;stroke-dashoffset:0}
 .chart .line{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:4px 9px;border-radius:6px;white-space:nowrap;transform:translateX(-50%);display:none}
@@ -156,16 +178,17 @@ td.out{color:var(--mute)}
 @media(max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .notes{margin:16px 0 0;padding-left:20px}
 .notes li{margin:6px 0}
-.arts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.art{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;min-height:150px;transition:border-color .2s,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.grid.fit{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.arts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.art{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:0 18px 16px;overflow:hidden;text-decoration:none;transition:border-color .2s,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
 .art:hover{border-color:color-mix(in srgb,var(--ink) 30%,var(--line));transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(0,0,0,.25)}
+.art img{display:block;width:calc(100% + 36px);margin:0 -18px 8px;height:170px;object-fit:cover}
 .art .k{font-size:13px;color:var(--mute);font-weight:600}
 .art .t{font-weight:600;font-size:18px;line-height:1.25;letter-spacing:-.01em}
 .art .s{margin-top:auto;font-size:14px;color:var(--mute)}
 .art .f{font-size:13px;color:var(--green);font-weight:600}
 .sub{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 .tnote{font-size:14px;color:var(--mute);margin:8px 0 0}
-tr.usedh td{font-size:14px;color:var(--mute);font-weight:600;padding-top:18px}
 .mems{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin-top:20px}
 .mem{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:14px 18px 10px;transition:border-color .2s}
 .mem:has(input:checked){border-color:var(--green)}
@@ -190,6 +213,7 @@ footer b{display:block;color:var(--ink);margin-bottom:4px}
   <div><b>Gearwatch</b>Compares gear prices across retailers and tracks price history so you know when to buy.</div>
   <div><b>About this prototype</b>Prices and stock are generated sample data. A live version would use retailer affiliate feeds.</div>
   <div><b>Articles</b>Related reading links to REI Expert Advice on rei.com.</div>
+  <div><b>Photos</b>From Unsplash. Product photos show similar gear, not the exact item.</div>
 </div></footer>
 
 <script>
@@ -271,29 +295,11 @@ const P=[
  {n:'Chair One Camp Chair',b:'Helinox',c:'camp',s:'Camp Furniture',l:'Chairs',m:110,sz:OS,i:'chair',a:['chair','bestchair','campcheck']},
  {n:'Spot 400 Headlamp',b:'Black Diamond',c:'camp',s:'Lighting',l:'Headlamps',m:50,sz:OS,i:'lamp',a:['bpchecklist','campcheck','ulist']}
 ];
-const IC={
- shoe:'<path d="M6 30c0-6 2-12 4-16h8c2 4 6 7 12 8l10 2c3 1 4 3 4 6v2H6z"/><path d="M6 34h38"/><path d="M18 18l3 3M21 15l3 3"/>',
- boot:'<path d="M12 6h12v16c4 2 10 3 14 4 3 1 4 3 4 6v4H8V22z"/><path d="M8 36h34M14 12h8M14 17h8"/>',
- harness:'<ellipse cx="24" cy="16" rx="15" ry="6"/><path d="M14 21c-2 8 0 14 4 18M34 21c2 8 0 14-4 18M20 22l4 8 4-8"/>',
- biner:'<path d="M18 6h12a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z"/><path d="M28 12v14"/>',
- rope:'<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="4"/><path d="M38 32l6 8"/>',
- helmet:'<path d="M6 30a18 18 0 0 1 36 0z"/><path d="M4 30h40M16 14l2 8M32 14l-2 8M24 12v10"/>',
- pack:'<rect x="12" y="10" width="24" height="32" rx="6"/><path d="M18 10V6h12v4M12 24h24M20 30h8"/>',
- watch:'<rect x="14" y="14" width="20" height="20" rx="5"/><path d="M18 14l2-8h8l2 8M18 34l2 8h8l2-8M24 20v5l3 2"/>',
- tent:'<path d="M4 40L24 8l20 32z"/><path d="M24 8v32M18 40l6-12 6 12"/>',
- bag:'<path d="M14 6h20a6 6 0 0 1 6 6v28a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V12a6 6 0 0 1 6-6z"/><path d="M8 18h32M24 6v12"/>',
- pad:'<rect x="6" y="14" width="36" height="20" rx="4"/><path d="M14 14v20M22 14v20M30 14v20"/>',
- stove:'<path d="M14 26h20l-4 16H18z"/><path d="M10 22h28M16 22l-4-6M32 22l4-6M24 22v-6M20 12c0-3 4-4 4-8 0 4 4 5 4 8a4 4 0 0 1-8 0z"/>',
- chair:'<path d="M12 10l6 20h16l2-20M10 40l10-10M38 40L30 30M18 30l-4 10M30 30l4 10"/>',
- lamp:'<rect x="16" y="18" width="16" height="12" rx="3"/><path d="M6 24h10M32 24h10M24 22v4M36 14l6-4M36 34l6 4"/>'
-};
 // Store memberships. Terms are real, checked Dec 2026 on the linked pages; recheck before relying on them.
 // rate = share of the price returned as store credit, full = only full-price items earn it.
 const M=[
  {id:'rei',s:'REI',n:'REI Co-op',cost:'$30 once, for life',rate:.1,full:1,back:'in next March’s reward',ship:()=>'Free standard shipping',
   d:['Typically 10% back on full-price items, paid the following March. REI does not guarantee the rate.','Sale, clearance and outlet items earn nothing.','Free standard US shipping with no minimum.'],u:'https://www.rei.com/membership/join'},
- {id:'prime',s:'Amazon',n:'Amazon Prime',cost:'$14.99 a month or $139 a year',rate:0,ship:()=>'Free Prime delivery',
-  d:['Free, faster delivery on Prime items with no minimum.','Without Prime, free delivery needs a $35 order shipped by Amazon.','No money back on gear, so Amazon’s price stays the same.'],u:'https://www.aboutamazon.com/news/retail/amazon-free-delivery'},
  {id:'backcountry',s:'Backcountry',n:'Backcountry Summit Club+',cost:'$49 a year plus tax',rate:.1,back:'as cash back balance',ship:v=>v>=150?'Free 2-day shipping':'',
   d:['10% back as a balance for later orders. Sale prices count too.','Free 2-day shipping on orders of $150 or more.','The free Summit Club tier earns no cash back.'],u:'https://www.backcountry.com/info/loyalty'},
  {id:'evo',s:'evo',n:'evo Membership',cost:'Free',rate:.1,back:'in points',
@@ -303,8 +309,6 @@ const M=[
  {id:'zappos',s:'Zappos',n:'Zappos VIP',cost:'Free',rate:.01,back:'in points',
   d:['1 point per $1, and 100 points make a $1 code.','Linking a Prime account doubles the points. Prices here use the basic rate.'],u:'https://www.zappos.com/c/vip-faqs'}
 ];
-const icon=k=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IC[k]||IC.pack}</svg>`;
-
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const hs=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7);
 const money=v=>'$'+v.toFixed(2);
@@ -312,13 +316,17 @@ const day=d=>{const x=new Date(today);x.setDate(x.getDate()-(D-1-d));return x};
 const fmt=d=>day(d).toLocaleDateString('en-US',{month:'short',day:'numeric'});
 const slug=s=>s.toLowerCase().replace(/&/g,'and').replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
-const ALL=['Amazon','eBay']; // marketplaces carry every product in the sample data
+// Left out of the page: Amazon's terms don't allow price tracking, and Running Warehouse isn't in the launch plan.
+const SKIP=['Amazon','Running Warehouse'];
+// Store home pages. Feeds will supply a link to each product.
+const URLS={REI:'https://www.rei.com/',Backcountry:'https://www.backcountry.com/',evo:'https://www.evo.com/',CampSaver:'https://www.campsaver.com/',Zappos:'https://www.zappos.com/',eBay:'https://www.ebay.com/'};
 // No used listings for gear that holds a fall: a buyer can't check its history.
 const NOUSED=['harness','rope','helmet','biner'];
+const sigOf=(p,v)=>v<=p.min*1.03?'buy':v>p.avg*1.01?'wait':'fair';
 P.forEach((p,i)=>{
   p.id=i;const r=rng(i*977+13);
-  const shops=R.filter((s,j)=>s==='Running Warehouse'?p.c==='run'&&!!p.fw:s==='Zappos'?!!p.fw:(j===0||r()<0.8||ALL.includes(s)));
-  p.shops=shops.map(s=>{
+  const shops=R.filter((s,j)=>!SKIP.includes(s)&&(s==='Zappos'?!!p.fw:j===0||s==='eBay'||r()<0.8));
+  const all=shops.map(s=>{
     const q=rng(hs(s)+i*31);const base=p.m*(0.98+q()*0.04);let sale=0,depth=0,full=true;const h=[];
     for(let d=0;d<D;d++){
       if(sale>0)sale--;else if(q()<0.022){sale=5+Math.floor(q()*18);depth=0.1+q()*0.22}
@@ -330,15 +338,18 @@ P.forEach((p,i)=>{
     let stock=p.sz.filter(()=>q()<(p.roll?0.45:0.72));if(!stock.length)stock=[p.sz[Math.floor(q()*p.sz.length)]];
     return{s,h,now:h[D-1],stock,full};
   }).sort((a,b)=>a.now-b.now);
-  // One used eBay listing, kept out of p.shops so it never sets the low, the verdict or an alert.
+  // eBay stays out of p.shops, so its listings never set the low, the verdict or an alert.
+  p.shops=all.filter(x=>x.s!=='eBay');p.ebay=all.find(x=>x.s==='eBay');
   const u=rng(hs('eBay used')+i*31),g=Math.floor(u()*3);
   p.used=NOUSED.includes(p.i)?null:{now:Math.round(p.m*([.68,.56,.44][g]+u()*.06))-.05,cond:p.i==='watch'?'Used':'Pre-owned, '+['excellent','good','fair'][g],size:p.sz[Math.floor(u()*p.sz.length)]};
   p.low=Array.from({length:D},(_,d)=>Math.min(...p.shops.map(x=>x.h[d])));
   p.now=p.low[D-1];p.min=Math.min(...p.low);p.avg=p.low.reduce((a,b)=>a+b,0)/D;p.minDay=p.low.lastIndexOf(p.min);
-  p.sig=p.now<=p.min*1.03?'buy':p.now>p.avg*1.01?'wait':'fair';
+  p.sig=sigOf(p,p.now);
   p.off=1-p.now/p.m;
 });
-const SIG={buy:['Good time to buy','6-month low price'],wait:['Consider waiting','Usually cheaper'],fair:['Fair price','Below average price']};
+const SIG={buy:['Good time to buy','Near 6-month low'],wait:['Consider waiting','Usually cheaper'],fair:['Fair price','Below average price']};
+const atLow=(p,v)=>v<=p.min+.005;
+const photo=p=>`<img src="img/p-${p.id}.jpg" alt="Example of similar gear" loading="lazy">`;
 
 let st={q:'',sort:'deal',size:{},range:180,mem:[]};
 try{const m=JSON.parse(localStorage.getItem('gw-members')||'[]');if(Array.isArray(m))st.mem=m.filter(id=>M.some(x=>x.id===id))}catch(e){}
@@ -346,8 +357,8 @@ const saveM=()=>{try{localStorage.setItem('gw-members',JSON.stringify(st.mem))}c
 const memOf=x=>M.find(m=>m.s===x.s&&st.mem.includes(m.id));
 const back=x=>{const m=memOf(x);return m&&(x.full||!m.full)?Math.floor(x.now*m.rate*100+1e-6)/100:0};
 const net=x=>x.now-back(x);
-// The listing that is cheapest after rewards, if that beats today's lowest price.
-const bestNet=p=>{const x=[...p.shops].sort((a,b)=>net(a)-net(b))[0];return net(x)<p.now-.005?x:null};
+// The listing that is cheapest after rewards, if that beats the lowest price among the same listings.
+const bestNet=(shops,now)=>{const x=[...shops].sort((a,b)=>net(a)-net(b))[0];return x&&net(x)<now-.005?x:null};
 let alerts=[];try{alerts=JSON.parse(localStorage.getItem('gw-alerts2')||'[]')}catch(e){}
 const saveA=()=>{try{localStorage.setItem('gw-alerts2',JSON.stringify(alerts))}catch(e){}};
 const sameAlert=(id,size)=>a=>a.id===id&&a.size===size;
@@ -363,28 +374,24 @@ function trees(r,y,lo,hi,gap,cols,draw,skip){
   return o.replace(/\d+\.\d+/g,n=>(+n).toFixed(1));
 }
 const scenes={};
-function scene(k,slim){
-  const key=k+(slim||'');if(scenes[key])return scenes[key];
-  const r=rng(hs(key)),leaf=k==='run',draw=leaf?leafy:pine;
+function scene(k){
+  if(scenes[k])return scenes[k];
+  const r=rng(hs(k)),leaf=k==='run',draw=leaf?leafy:pine;
   const far=leaf?['#a8dc6a','#ffc94d']:['#7fd694','#93dfa4'],mid=leaf?['#6cc24a','#ffab2e','#8fd14f']:['#35b461','#48c072'],near=leaf?['#2f9e44','#f27f1b','#45b354']:['#0f8a43','#157a3f'];
-  let g;
-  if(slim)g=trees(r,44,24,30,34,far,draw)+trees(r,48,24,36,58,near,draw)+'<path d="M0 44h1440v6H0z" fill="#0f8a43"/>';
-  else{
-    g=k==='climb'?'<g transform="translate(0 24)"><path d="M560 300L800 120l70 50 170-140 130 110 80-50 190 170v40z" fill="#7ba8cc"/><path d="M1040 30l-68 56 34-6 26 18 30-20 38 16z" fill="#d9eaf7"/><path d="M1250 90l-46 29 28 2 18 14 22-12 24-2z" fill="#d9eaf7"/></g>'
-      :`<circle cx="${k==='camp'?860:930}" cy="92" r="44" fill="#ffc928"/>`;
-    g+='<path d="M0 238C240 196 420 236 700 206S1200 150 1440 176V300H0z" fill="'+(leaf?'#d6ec8f':'#b5ebb9')+'"/>';
-    g+=trees(r,240,34,130,40,far,draw);
-    if(k==='camp')g+='<path d="M0 238h1440v62H0z" fill="#4cc3ea"/><path d="M620 252h150M840 262h110M430 256h90" stroke="#c9f2ff" stroke-width="3" stroke-linecap="round"/>';
-    g+=`<path d="M0 ${k==='camp'?276:252}C300 ${k==='camp'?262:236} 700 ${k==='camp'?282:262} 960 244S1300 232 1440 236V300H0z" fill="${leaf?'#9bd55a':'#66cd7f'}"/>`;
-    g+=trees(r,268,k==='camp'?18:36,170,62,mid,draw,k==='camp'?[950,1120]:null);
-    if(k==='camp')g+='<path d="M980 274l55-66 55 66z" fill="#ff7a2f"/><path d="M1035 208l55 66h26z" fill="#d95a14"/><path d="M1018 274l17-36 17 36z" fill="#7a2e08"/>';
-    if(leaf)g+='<path d="M560 300C700 270 960 288 1000 262S900 240 1010 232l26 2C950 246 1080 252 1060 272S860 286 800 300z" fill="#f6d59a"/>';
-    g+=`<path d="M0 284C360 270 900 296 1440 274V300H0z" fill="${leaf?'#45b354':'#157a3f'}"/>`;
-    g+=trees(r,296,34,205,120,near,draw,leaf?[540,1090]:k==='camp'?[930,1130]:null);
-  }
-  return scenes[key]=`<svg viewBox="0 0 1440 ${slim?48:300}" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${g}</svg>`;
+  let g=k==='climb'?'<g transform="translate(0 24)"><path d="M560 300L800 120l70 50 170-140 130 110 80-50 190 170v40z" fill="#7ba8cc"/><path d="M1040 30l-68 56 34-6 26 18 30-20 38 16z" fill="#d9eaf7"/><path d="M1250 90l-46 29 28 2 18 14 22-12 24-2z" fill="#d9eaf7"/></g>'
+    :`<circle cx="${k==='camp'?860:930}" cy="92" r="44" fill="#ffc928"/>`;
+  g+='<path d="M0 238C240 196 420 236 700 206S1200 150 1440 176V300H0z" fill="'+(leaf?'#d6ec8f':'#b5ebb9')+'"/>';
+  g+=trees(r,240,34,130,40,far,draw);
+  if(k==='camp')g+='<path d="M0 238h1440v62H0z" fill="#4cc3ea"/><path d="M620 252h150M840 262h110M430 256h90" stroke="#c9f2ff" stroke-width="3" stroke-linecap="round"/>';
+  g+=`<path d="M0 ${k==='camp'?276:252}C300 ${k==='camp'?262:236} 700 ${k==='camp'?282:262} 960 244S1300 232 1440 236V300H0z" fill="${leaf?'#9bd55a':'#66cd7f'}"/>`;
+  g+=trees(r,268,k==='camp'?18:36,170,62,mid,draw,k==='camp'?[950,1120]:null);
+  if(k==='camp')g+='<path d="M980 274l55-66 55 66z" fill="#ff7a2f"/><path d="M1035 208l55 66h26z" fill="#d95a14"/><path d="M1018 274l17-36 17 36z" fill="#7a2e08"/>';
+  if(leaf)g+='<path d="M560 300C700 270 960 288 1000 262S900 240 1010 232l26 2C950 246 1080 252 1060 272S860 286 800 300z" fill="#f6d59a"/>';
+  g+=`<path d="M0 284C360 270 900 296 1440 274V300H0z" fill="${leaf?'#45b354':'#157a3f'}"/>`;
+  g+=trees(r,296,34,205,120,near,draw,leaf?[540,1090]:k==='camp'?[930,1130]:null);
+  return scenes[k]=`<svg viewBox="0 0 1440 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${g}</svg>`;
 }
-const hero=(k,crumb,title)=>`<div class="hero ${title?'':'slim'}">${scene(k,title?'':'slim')}<div class="wrap"><div class="crumb">${crumb}</div>${title?`<h1>${title}</h1>`:''}</div></div>`;
+const hero=(k,crumb,title)=>`<div class="hero">${scene(k)}<div class="wrap"><div class="crumb">${crumb}</div><h1>${title}</h1></div></div>`;
 
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
@@ -394,8 +401,10 @@ function route(){
   if(m){const sub=m[2]?TAX[m[1]].find(s=>slug(s)===m[2]):'';return{v:'cat',c:m[1],s:sub||''}}
   return{v:'cat',c:'',s:''};
 }
+const TOPSUB=['Climbing Shoes','Tents','Backpacks']; // subcategories with their own link in the header
 function navBar(r){
-  $('nav').innerHTML=Object.entries(CAT).map(([k,v])=>`<button class="top ${r.c===k||(r.p&&r.p.c===k)?'on':''}" data-c="${k}" aria-expanded="false" aria-controls="mega">${v}</button>`).join('');
+  const link=(h,t,on)=>`<a class="top ${on?'on':''}" href="${h}">${t}</a>`;
+  $('nav').innerHTML=link('#','Price drops',r.v==='cat'&&!r.c)+Object.entries(CAT).map(([k,v])=>`<button class="top ${(r.c===k&&!TOPSUB.includes(r.s))||(r.p&&r.p.c===k)?'on':''}" data-c="${k}" aria-expanded="false" aria-controls="mega">${v}</button>`).join('')+TOPSUB.map(t=>{const k=Object.keys(TAX).find(c=>TAX[c].includes(t));return link(`#${k}--${slug(t)}`,t,r.s===t)}).join('');
 }
 function openMega(k){
   const open=$('mega').dataset.c===k&&!$('mega').hidden;
@@ -408,13 +417,13 @@ function openMega(k){
 const closeMega=()=>{$('mega').hidden=true;document.querySelectorAll('nav .top').forEach(b=>b.setAttribute('aria-expanded','false'))};
 
 function tile(p){
-  const sale=p.off>0.03,bn=bestNet(p);
-  return `<a class="tile" href="#p-${p.id}"><div class="pic ${p.c}">${icon(p.i)}</div>
+  const sale=p.off>0.03,bn=bestNet(p.shops,p.now);
+  return `<a class="tile" href="#p-${p.id}"><div class="pic">${photo(p)}<span class="eg">Example photo</span></div>
   <span class="br">${p.b}</span><span class="nm">${p.n}</span>
   <span class="price ${sale?'sale':''}">${money(p.now)}</span>
   ${sale?`<span class="was">Compare at <s>${money(p.m)}</s></span>`:''}
   ${bn?`<span class="was">${money(net(bn))} after ${bn.s} rewards</span>`:''}
-  <span class="deal ${p.sig==='buy'?'buy':''}">${SIG[p.sig][1]} · ${p.shops.length} stores</span></a>`;
+  <span class="deal ${p.sig==='buy'?'buy':''}">${atLow(p,p.now)?'6-month low price':SIG[p.sig][1]} · ${p.shops.length} store${p.shops.length===1?'':'s'}</span></a>`;
 }
 function catView(r){
   const q=st.q.trim().toLowerCase();
@@ -434,10 +443,11 @@ function catView(r){
   </section></div></div>`;
   $('sort').value=st.sort;
 }
-function why(p){
-  if(p.sig==='buy')return `${money(p.now)} is within 3% of the lowest price in the last six months (${money(p.min)} on ${fmt(p.minDay)}).`;
-  if(p.sig==='wait')return `Today's best price is above the six-month average of ${money(p.avg)}. It has been as low as ${money(p.min)}.`;
-  return `Below the six-month average of ${money(p.avg)}, but not at the low of ${money(p.min)}.`;
+function why(p,v){
+  const g=sigOf(p,v);
+  if(g==='buy')return atLow(p,v)?`This is the lowest price in six months. The average is ${money(p.avg)}.`:`Close to the six-month low of ${money(p.min)}, on ${fmt(p.minDay)}. The average is ${money(p.avg)}.`;
+  if(g==='wait')return `This is above the six-month average of ${money(p.avg)}. It has been as low as ${money(p.min)}.`;
+  return `${v<p.avg?'Below':'About'} the six-month average of ${money(p.avg)}. It has been as low as ${money(p.min)}.`;
 }
 function notes(p){
   const onSale=Math.round(p.low.filter(v=>v<p.m*0.9).length/D*100);
@@ -446,11 +456,9 @@ function notes(p){
   else if(p.shops.length>1)out.push(`The gap between the cheapest and most expensive retailer today is ${money(p.shops[p.shops.length-1].now-p.shops[0].now)}.`);
   return out;
 }
-// Small print under a store name: who is selling, and what the shopper's membership adds.
+// Small print under a store name: what the shopper's membership adds.
 function perk(x){
   const m=memOf(x),out=[];
-  if(x.s==='eBay')out.push('New, from individual sellers');
-  if(x.s==='Amazon'&&!m&&x.now<35)out.push('Under the $35 free delivery minimum');
   if(m){
     if(back(x)>0)out.push(`${money(back(x))} back ${m.back}`);
     else if(m.rate)out.push('On sale, so no reward');
@@ -458,53 +466,67 @@ function perk(x){
   }
   return out.map(t=>`<span class="sub">${t}</span>`).join('');
 }
+const out=(s,t,c)=>`<a class="btn ${c}" href="${URLS[s]}" target="_blank" rel="noopener">${t}<span class="sr"> (opens in a new tab)</span></a>`;
+// The size in play: the one picked, or the only one there is.
+const sizeOf=p=>p.sz.length===1?p.sz[0]:st.size[p.id]||'';
+// The cheapest listing the shopper can buy: in their size once they pick one.
+const bestFor=(p,size)=>p.shops.find(x=>!size||x.stock.includes(size));
 function prodView(p){
-  const size=st.size[p.id]||'';
+  const one=p.sz.length===1,size=sizeOf(p),inSize=size&&!one?` in size ${size}`:'';
   const rows=p.shops.map(x=>({...x,has:!size||x.stock.includes(size)})).sort((a,b)=>(b.has-a.has)||(net(a)-net(b))||(a.now-b.now));
-  const bn=bestNet(p),rw=rows.some(x=>back(x)>0),mine=M.filter(m=>st.mem.includes(m.id)&&p.shops.some(x=>x.s===m.s)),u=p.used;
-  const sale=p.off>0.03,saved=alerts.find(sameAlert(p.id,size));
-  $('view').innerHTML=`${hero(p.c,`<a href="#">Home</a> / <a href="#${p.c}">${CAT[p.c]}</a> / <a href="#${p.c}--${slug(p.s)}">${p.s}</a> / ${p.l}`)}
-  <div class="prod"><div class="pic ${p.c}">${icon(p.i)}</div>
+  const best=bestFor(p,size),off=best?1-best.now/p.m:0,sig=best&&sigOf(p,best.now);
+  const bn=best&&bestNet(rows.filter(x=>x.has),best.now),rw=rows.some(x=>back(x)>0),mine=M.filter(m=>st.mem.includes(m.id)&&p.shops.some(x=>x.s===m.s));
+  const saved=alerts.find(sameAlert(p.id,size)),e=p.ebay,u=p.used,eHas=!size||e.stock.includes(size);
+  $('view').innerHTML=`<nav class="crumb trail" aria-label="Breadcrumb"><a href="#">Home</a> / <a href="#${p.c}">${CAT[p.c]}</a> / <a href="#${p.c}--${slug(p.s)}">${p.s}</a></nav>
+  <div class="prod"><div class="pic">${photo(p)}<span class="eg">Example photo</span></div>
   <div class="info"><div class="br">${p.b}</div><h1>${p.n}</h1>
-    <div class="price ${sale?'sale':''}">${money(p.now)}</div>${sale?`<div class="was">Compare at <s>${money(p.m)}</s> · ${Math.round(p.off*100)}% off at ${p.shops[0].s}</div>`:`<div class="was">Lowest price, at ${p.shops[0].s}</div>`}
-    ${bn?`<div class="was">With your memberships: <b>${money(net(bn))}</b> after rewards at ${bn.s}. You pay ${money(bn.now)} today.</div>`:''}
-    <div class="verdict ${p.sig}"><b>${SIG[p.sig][0]}</b><p>${why(p)}</p></div>
-    <div class="lbl">Size${size?`: ${size}`:''}</div>
-    <div class="sizes" id="sizes">${p.sz.map(s=>`<button data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div>
-    <div class="lbl">Compare stores${size?` in size ${size}`:''}</div>
-    <div class="scroll"><table><thead><tr><th>Store</th><th>Price</th>${rw?'<th>After rewards</th>':''}<th>${size?'In your size':'Sizes in stock'}</th></tr></thead><tbody>
-    ${rows.map((x,i)=>`<tr class="${i===0&&x.has?'best':''}"><td>${x.s}${perk(x)}</td><td class="pr">${money(x.now)}</td>${rw?`<td>${back(x)>0?money(net(x)):'<span class="mute">Same</span>'}</td>`:''}<td class="${x.has?'':'out'}">${size?(x.has?'In stock':'Out of stock'):x.stock.join(', ')}</td></tr>`).join('')}
-    ${u?`<tr class="usedh"><td colspan="${rw?4:3}">Used, not counted in the lowest price or alerts</td></tr><tr><td>eBay<span class="sub">${u.cond}</span></td><td class="pr">${money(u.now)}</td>${rw?'<td><span class="mute">Same</span></td>':''}<td class="${!size||u.size===size?'':'out'}">${size&&u.size!==size?`Only in ${u.size}`:size?'In stock':u.size}</td></tr>`:''}
+    ${best?`<div class="big"><b class="${off>.03?'sale':''}">${money(best.now)}</b>${off>.03?`<s>${money(p.m)}</s><span class="pct">${Math.round(off*100)}% off</span>`:''}</div>
+    <div class="mute">Lowest price${inSize}, at ${best.s}</div>
+    ${bn?`<div class="mute">With your memberships: <b>${money(net(bn))}</b> after rewards at ${bn.s}. You pay ${money(bn.now)} today.</div>`:''}
+    <div class="verdict ${sig}"><b>${SIG[sig][0]}</b><p>${why(p,best.now)}</p></div>`
+    :`<div class="big"><b>Sold out${inSize}</b></div><div class="mute">No store has it today. Set an alert, then check it under Alerts.</div><div class="verdict"><b>Other sizes from ${money(p.now)}</b><p>At ${p.shops[0].s}, in ${p.shops[0].stock.join(', ')}.</p></div>`}
+    ${one?'':`<div class="lbl">Size${size?`: ${size}`:''}</div>
+    <div class="sizes" id="sizes">${p.sz.map(s=>{const has=bestFor(p,s);return `<button data-s="${s}" class="${has?'':'gone'}" aria-pressed="${s===size}">${s}${has?'':'<span class="sr"> sold out</span>'}</button>`}).join('')}</div>`}
+    <div class="acts">${best?out(best.s,`Go to ${best.s}`,''):''}<button class="btn line" type="button" id="toalert">Set an alert</button></div>
+    <p class="tnote">Links open each store’s home page until store feeds are connected.</p>
+  </div></div>
+  <div class="sec"><h2>Compare stores${inSize}</h2>
+    <div class="scroll"><table><thead><tr><th>Store</th><th>${size&&!one?`Size ${size}`:one?'Stock':'Sizes in stock'}</th><th>Price</th>${rw?'<th>After rewards</th>':''}<th>Store link</th></tr></thead><tbody>
+    ${rows.map(x=>`<tr class="${best&&x.s===best.s?'best':''}"><td class="st">${x.s}${perk(x)}</td><td class="${size?'now':''} ${x.has?'':'out'}">${size?(x.has?'In stock':'Sold out'):x.stock.join(', ')}</td><td class="pr ${x.has?'':'out'}">${money(x.now)}</td>${rw?`<td>${back(x)>0?money(net(x)):'<span class="mute">Same</span>'}</td>`:''}<td>${x.has?out(x.s,`Visit<span class="sr"> ${x.s}</span>`,best&&x.s===best.s?'sm':'sm line'):''}</td></tr>`).join('')}
     </tbody></table></div>
     <p class="tnote">${mine.length?`Using ${mine.map(m=>m.n).join(', ')}. ${rw?'Sorted by price after rewards, which are store credit for later. ':''}<a href="#memberships">Change memberships</a>`:'<a href="#memberships">Add your store memberships</a> to see shipping perks and prices after rewards.'}</p>
-    <div class="lbl">Price alert</div>
-    <form class="alertf" id="af"><label class="mute" for="atarget">Notify me at or below</label><input id="atarget" type="number" min="1" step="1" inputmode="decimal" value="${saved?+saved.target:Math.floor(p.min)}"><button class="btn" type="submit">${size?`Set alert for size ${size}`:'Choose a size first'}</button></form>
-  </div></div>
-  <div class="sec"><h2>Price history</h2>
+    <div class="ebay"><div><b>Also on eBay</b><p>New from ${money(e.now)}${eHas?'':`, but not${inSize}`}. ${u?`${u.cond}: ${money(u.now)}${one?'':` in ${u.size}`}.`:'We leave out used safety gear, because its history can’t be checked.'}</p><p class="mute">From individual sellers. Not counted in the lowest price, verdict or alerts.</p></div>${out('eBay','Visit eBay','sm line')}</div>
+  </div>
+  <div class="sec"><h2>Price alert</h2>
+    <form class="alertf" id="af"><label for="atarget">Alert me at or below $</label><input id="atarget" type="number" min="1" step="0.01" inputmode="decimal" value="${saved?+saved.target:p.min.toFixed(2)}"><button class="btn" type="submit">${size?`Set alert${one?'':` for size ${size}`}`:'Choose a size first'}</button></form>
+  </div>
+  <div class="sec"><h2>Six-month price history</h2>
     <div class="rangewrap"><div class="range" id="range">${[30,90,180].map(n=>`<button data-r="${n}" aria-pressed="${st.range===n}">${n} days</button>`).join('')}</div></div>
     <div class="chart"><svg id="svg" role="img" aria-label="Lowest price across stores over time"></svg><div class="tip" id="tip"></div></div>
     <div class="facts"><div><b>${money(p.now)}</b><span>Lowest today</span></div><div><b>${money(p.min)}</b><span>6-month low</span></div><div><b>${money(p.avg)}</b><span>6-month average</span></div><div><b>${money(p.m)}</b><span>List price</span></div></div>
     <ul class="notes">${notes(p).map(t=>`<li>${t}</li>`).join('')}</ul>
   </div>
   <div class="sec"><h2>Related articles</h2>
-    <div class="arts">${p.a.map(k=>{const f=k[0]==='!',a=A[k.replace('!','')];return `<a class="art" href="${EA+a[2]}" target="_blank" rel="noopener"><span class="k">${a[0]}</span><span class="t">${a[1]}</span>${f?'<span class="f">Features this product</span>':''}<span class="s">REI Expert Advice · rei.com ↗</span></a>`}).join('')}</div>
+    <div class="arts">${p.a.map((k,n)=>{const f=k[0]==='!',a=A[k.replace('!','')];return `<a class="art" href="${EA+a[2]}" target="_blank" rel="noopener"><img src="img/${p.c}-${n}.jpg" alt="" loading="lazy"><span class="k">${a[0]}</span><span class="t">${a[1]}</span>${f?'<span class="f">Features this product</span>':''}<span class="s">REI Expert Advice · rei.com ↗</span></a>`}).join('')}</div>
   </div>
-  <div class="sec"><h2>More in ${p.s}</h2><div class="grid">${P.filter(x=>x.s===p.s&&x!==p).concat(P.filter(x=>x.c===p.c&&x.s!==p.s)).slice(0,4).map(tile).join('')}</div></div>`;
+  <div class="sec"><h2>More in ${p.s}</h2><div class="grid fit">${P.filter(x=>x.s===p.s&&x!==p).concat(P.filter(x=>x.c===p.c&&x.s!==p.s)).slice(0,4).map(tile).join('')}</div></div>`;
   ro.disconnect();ro.observe($('svg'));
 }
 function draw(){
   const svg=$('svg');if(!svg)return;const p=route().p;if(!p)return;
   const n=st.range,s0=D-n,ser=p.low.slice(s0);
   const W=svg.clientWidth||600,H=260,L=48,Rr=8,T=12,B=28;
-  const lo=Math.min(...ser)*0.92,hi=p.m*1.05;
-  const x=d=>L+(W-L-Rr)*d/(n-1),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  // Starts at zero, so the filled area doesn't exaggerate changes.
+  const hi=p.m*1.12,step=[5,10,25,50,100,150].find(v=>hi/v<6);
+  const x=d=>L+(W-L-Rr)*d/(n-1),y=v=>T+(H-T-B)*(1-v/hi);
   const pts=ser.map((v,d)=>`${x(d).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
   const mn=Math.min(...ser),mi=ser.lastIndexOf(mn);
-  const ticks=[0,1,2,3].map(k=>lo+(hi-lo)*k/3),xt=[0,Math.round((n-1)/3),Math.round(2*(n-1)/3),n-1];
+  const ticks=[];for(let v=0;v<=hi;v+=step)ticks.push(v);
+  const xt=[0,Math.round((n-1)/3),Math.round(2*(n-1)/3),n-1];
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  svg.innerHTML=`${ticks.map(t=>`<line x1="${L}" x2="${W-Rr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--mute)">$${Math.round(t)}</text>`).join('')}
-  ${xt.map((d,i)=>`<text x="${x(d)}" y="${H-8}" text-anchor="${i===0?'start':i===3?'end':'middle'}" font-size="12" fill="var(--mute)">${fmt(s0+d)}</text>`).join('')}
-  <line x1="${L}" x2="${W-Rr}" y1="${y(p.m)}" y2="${y(p.m)}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${W-Rr}" y="${y(p.m)-6}" text-anchor="end" font-size="12" fill="var(--mute)">List price</text>
+  svg.innerHTML=`${ticks.map(t=>`<line x1="${L}" x2="${W-Rr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="13" fill="var(--mute)">$${t}</text>`).join('')}
+  ${xt.map((d,i)=>`<text x="${x(d)}" y="${H-8}" text-anchor="${i===0?'start':i===3?'end':'middle'}" font-size="13" fill="var(--mute)">${fmt(s0+d)}</text>`).join('')}
+  <line x1="${L}" x2="${W-Rr}" y1="${y(p.m)}" y2="${y(p.m)}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${W-Rr}" y="${y(p.m)-6}" text-anchor="end" font-size="13" fill="var(--mute)">List price</text>
   <polygon points="${x(0)},${H-B} ${pts} ${x(n-1)},${H-B}" fill="var(--green)" opacity=".12"/>
   <polyline class="line" pathLength="1" points="${pts}" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linejoin="round"/>
   <circle cx="${x(mi)}" cy="${y(mn)}" r="4.5" fill="var(--sun)" stroke="var(--ink)" stroke-width="2"/>
@@ -520,7 +542,7 @@ function alertView(){
   $('view').innerHTML=`${hero('home','<a href="#">Home</a> / Price alerts','Price alerts')}
   <p class="mute">An alert is met when any store has your size in stock, new, at or below your target. Saved in this browser only.</p>
   ${alerts.length?alerts.map((a,i)=>{const p=P[a.id];if(!p)return'';const ok=p.shops.filter(x=>x.stock.includes(a.size)).sort((u,v)=>u.now-v.now);const hit=ok.find(x=>x.now<=a.target);
-   return `<div class="al"><a class="pic ${p.c}" href="#p-${p.id}">${icon(p.i)}</a><div><a href="#p-${p.id}"><b>${p.b}</b> ${p.n}</a><div class="mute">Size ${a.size} · target ${money(+a.target)}</div>
+   return `<div class="al"><a class="pic" href="#p-${p.id}" aria-hidden="true" tabindex="-1">${photo(p)}</a><div><a href="#p-${p.id}"><b>${p.b}</b> ${p.n}</a><div class="mute">Size ${a.size} · target ${money(+a.target)}</div>
    <div class="st ${hit?'hit':''}">${hit?`Target met: ${money(hit.now)} at ${hit.s}`:ok.length?`Best in your size: ${money(ok[0].now)} at ${ok[0].s}`:'Your size is out of stock everywhere'}</div></div>
    <button data-rm="${i}">Remove</button></div>`}).join(''):'<p class="empty">No alerts yet. Open a product, pick a size and set a target price.</p>'}`;
 }
@@ -532,12 +554,12 @@ function memView(){
 }
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){
-  const r=route();closeMega();navBar(r);$('acount').textContent=alerts.length;$('mcount').textContent=st.mem.length;
+  const r=route();$('view').classList.remove('still');closeMega();navBar(r);$('acount').textContent=alerts.length;$('mcount').textContent=st.mem.length;
   if(r.v==='prod')prodView(r.p);else if(r.v==='alerts')alertView();else if(r.v==='memberships')memView();else catView(r);
 }
 
 addEventListener('hashchange',()=>{st.q='';$('q').value='';render();scrollTo(0,0)});
-$('nav').addEventListener('click',e=>{const b=e.target.closest('.top');if(b)openMega(b.dataset.c)});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button.top');if(b)openMega(b.dataset.c)});
 $('mega').addEventListener('click',e=>{if(e.target.closest('a'))closeMega()});
 document.addEventListener('click',e=>{if(!e.target.closest('nav'))closeMega()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMega()});
@@ -548,17 +570,20 @@ $('view').addEventListener('change',e=>{if(e.target.id==='sort'){st.sort=e.targe
 });
 $('view').addEventListener('click',e=>{
   const r=route();
-  const sb=e.target.closest('#sizes button');if(sb&&r.p){st.size[r.p.id]=sb.dataset.s===st.size[r.p.id]?'':sb.dataset.s;
-    // Re-rendering resets the form, so carry over a target the user has typed.
+  const sb=e.target.closest('#sizes button');if(sb&&r.p){const p=r.p,z=sb.dataset.s;st.size[p.id]=z===st.size[p.id]?'':z;
+    // Re-rendering resets the form and the focus, so carry over both.
     const inp=$('atarget'),typed=inp.value!==inp.defaultValue?inp.value:'',y=scrollY;
-    prodView(r.p);if(typed)$('atarget').value=typed;scrollTo(0,y);return}
+    $('view').classList.add('still');prodView(p);if(typed)$('atarget').value=typed;scrollTo(0,y);
+    [...$('sizes').children].find(b=>b.dataset.s===z).focus({preventScroll:true});
+    const size=sizeOf(p),best=bestFor(p,size);$('live').textContent=!size?`Any size: ${money(best.now)} at ${best.s}`:best?`Size ${size}: ${money(best.now)} at ${best.s}`:`Size ${size} is sold out`;return}
+  if(e.target.closest('#toalert')){$('atarget').focus();return}
   const rb=e.target.closest('#range button');if(rb){st.range=+rb.dataset.r;document.querySelectorAll('#range button').forEach(b=>b.setAttribute('aria-pressed',String(b===rb)));draw();return}
   const rm=e.target.closest('[data-rm]');if(rm){alerts.splice(+rm.dataset.rm,1);saveA();render()}
 });
 $('view').addEventListener('submit',e=>{
-  if(e.target.id!=='af')return;e.preventDefault();const p=route().p,size=st.size[p.id];
+  if(e.target.id!=='af')return;e.preventDefault();const p=route().p,size=sizeOf(p);
   const btn=e.target.querySelector('.btn');
-  if(!size){btn.textContent='Pick a size above';$('sizes').querySelector('button')?.focus();return}
+  if(!size){btn.textContent='Pick a size above';$('sizes').querySelector('button').focus();return}
   const t=parseFloat($('atarget').value);if(!(t>0))return;
   // One alert per product and size: setting it again replaces the old target.
   const same=sameAlert(p.id,size),had=alerts.some(same);

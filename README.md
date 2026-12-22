@@ -31,7 +31,8 @@ SELECT captured_on, low_price FROM product_daily_low WHERE product_id = 1 ORDER 
 ## Layout
 
 ```
-web/index.html            prototype UI (single file; still uses in-browser sample data)
+web/index.html            prototype UI (HTML, CSS and JS in one file; still uses in-browser sample data)
+web/img/                 photos, with sources in SOURCES.md
 db/schema.sql             Postgres schema + views (product_daily_low, product_stats)
 db/seed.py                loads data/*.json; --no-prices skips sample history
 data/*.json               catalog: retailers, categories, products, articles

@@ -1,5 +1,5 @@
 const fs=require('fs');const s=fs.readFileSync(process.argv[2],'utf8');
-const body=s.slice(s.indexOf('const R='),s.indexOf('const IC='));
+const body=s.slice(s.indexOf('const R='),s.indexOf('// Store memberships'));
 const f=new Function(body+';return {R,CAT,TAX,EA,A,P};');const d=f();
 const out=process.argv[3];
 fs.writeFileSync(out+'/retailers.json',JSON.stringify(d.R.map(n=>({name:n})),null,1));
