@@ -297,6 +297,7 @@ const SIG={buy:['Good time to buy','6-month low price'],wait:['Consider waiting'
 let st={q:'',sort:'deal',size:{},range:180};
 let alerts=[];try{alerts=JSON.parse(localStorage.getItem('gw-alerts2')||'[]')}catch(e){}
 const saveA=()=>{try{localStorage.setItem('gw-alerts2',JSON.stringify(alerts))}catch(e){}};
+const sameAlert=(id,size)=>a=>a.id===id&&a.size===size;
 const $=id=>document.getElementById(id);
 
 function route(){
@@ -361,7 +362,7 @@ function notes(p){
 function prodView(p){
   const size=st.size[p.id]||'';
   const rows=p.shops.map(x=>({...x,has:!size||x.stock.includes(size)})).sort((a,b)=>(b.has-a.has)||(a.now-b.now));
-  const sale=p.off>0.03;
+  const sale=p.off>0.03,saved=alerts.find(sameAlert(p.id,size));
   $('view').innerHTML=`<div class="crumb"><a href="#">Home</a> / <a href="#${p.c}">${CAT[p.c]}</a> / <a href="#${p.c}--${slug(p.s)}">${p.s}</a> / ${p.l}</div>
   <div class="prod"><div class="pic">${icon(p.i)}</div>
   <div class="info"><div class="br">${p.b}</div><h1>${p.n}</h1>
@@ -374,7 +375,7 @@ function prodView(p){
     ${rows.map((x,i)=>`<tr class="${i===0&&x.has?'best':''}"><td>${x.s}</td><td class="pr">${money(x.now)}</td><td class="${x.has?'':'out'}">${size?(x.has?'In stock':'Out of stock'):x.stock.join(', ')}</td></tr>`).join('')}
     </tbody></table></div>
     <div class="lbl">Price alert</div>
-    <form class="alertf" id="af"><label class="mute" for="atarget">Notify me at or below</label><input id="atarget" type="number" min="1" step="1" inputmode="decimal" value="${Math.floor(p.min)}"><button class="btn" type="submit">${size?`Set alert for size ${size}`:'Choose a size first'}</button></form>
+    <form class="alertf" id="af"><label class="mute" for="atarget">Notify me at or below</label><input id="atarget" type="number" min="1" step="1" inputmode="decimal" value="${saved?+saved.target:Math.floor(p.min)}"><button class="btn" type="submit">${size?`Set alert for size ${size}`:'Choose a size first'}</button></form>
   </div></div>
   <div class="sec"><h2>Price history</h2>
     <div class="rangewrap"><div class="range" id="range">${[30,90,180].map(n=>`<button data-r="${n}" aria-pressed="${st.range===n}">${n} days</button>`).join('')}</div></div>
@@ -436,7 +437,10 @@ $('q').addEventListener('input',e=>{st.q=e.target.value;const r=route();if(r.v!=
 $('view').addEventListener('change',e=>{if(e.target.id==='sort'){st.sort=e.target.value;catView(route())}});
 $('view').addEventListener('click',e=>{
   const r=route();
-  const sb=e.target.closest('#sizes button');if(sb&&r.p){st.size[r.p.id]=sb.dataset.s===st.size[r.p.id]?'':sb.dataset.s;const y=scrollY;prodView(r.p);scrollTo(0,y);return}
+  const sb=e.target.closest('#sizes button');if(sb&&r.p){st.size[r.p.id]=sb.dataset.s===st.size[r.p.id]?'':sb.dataset.s;
+    // Re-rendering resets the form, so carry over a target the user has typed.
+    const inp=$('atarget'),typed=inp.value!==inp.defaultValue?inp.value:'',y=scrollY;
+    prodView(r.p);if(typed)$('atarget').value=typed;scrollTo(0,y);return}
   const rb=e.target.closest('#range button');if(rb){st.range=+rb.dataset.r;document.querySelectorAll('#range button').forEach(b=>b.setAttribute('aria-pressed',String(b===rb)));draw();return}
   const rm=e.target.closest('[data-rm]');if(rm){alerts.splice(+rm.dataset.rm,1);saveA();render()}
 });
@@ -445,7 +449,10 @@ $('view').addEventListener('submit',e=>{
   const btn=e.target.querySelector('.btn');
   if(!size){btn.textContent='Pick a size above';$('sizes').querySelector('button')?.focus();return}
   const t=parseFloat($('atarget').value);if(!(t>0))return;
-  alerts.unshift({id:p.id,size,target:t});saveA();$('acount').textContent=alerts.length;btn.textContent='Alert set';
+  // One alert per product and size: setting it again replaces the old target.
+  const same=sameAlert(p.id,size),had=alerts.some(same);
+  alerts=[{id:p.id,size,target:t},...alerts.filter(a=>!same(a))];
+  saveA();$('acount').textContent=alerts.length;btn.textContent=had?'Alert updated':'Alert set';
 });
 
 const start=d=>{if(d&&d.sort)st={...st,...d};$('q').value=st.q||'';render()};
