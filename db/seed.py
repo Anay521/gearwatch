@@ -84,7 +84,8 @@ def seed_sample_prices(cur, products: dict) -> int:
                 continue
             if rname == "Zappos" and not p["footwear"]:
                 continue
-            if rname not in ("Running Warehouse", "Zappos") and j > 0 and rng.random() > 0.8:
+            # Amazon and eBay are marketplaces: the sample data lists every product there (new only).
+            if rname not in ("Running Warehouse", "Zappos", "Amazon", "eBay") and j > 0 and rng.random() > 0.8:
                 continue
             cur.execute(
                 "INSERT INTO listings (product_id, retailer_id) VALUES (%s,%s) RETURNING id", (pid, rid)

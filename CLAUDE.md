@@ -51,6 +51,7 @@ google-chrome --headless=new --window-size=1280,1500 --screenshot=shot.png "file
 | `#climb--climbing-shoes` | Subcategory (`slug()` of the REI subcategory name) |
 | `#p-<id>` | Product page |
 | `#alerts` | Price alerts |
+| `#memberships` | Store memberships the shopper has |
 
 Hashes are ASCII letters, digits and hyphens only.
 
@@ -78,6 +79,18 @@ Derived per product: `low[]` (cheapest across retailers per day), `now`, `min`, 
 - `buy`: now ≤ 6-month min × 1.03
 - `wait`: now > 6-month average × 1.01
 - `fair`: everything else
+
+## Memberships and marketplaces
+
+- Memberships live in the `M` array in `web/index.html`; the shopper's picks are saved in
+  `localStorage` key `gw-members`. Not in the database yet.
+- Membership terms are real, not sample. Check the linked page before changing a rate or fee,
+  and update the "checked" date on `#memberships`.
+- Rewards are later store credit. Show them as "after rewards"; never fold them into `now`,
+  `low[]`, the verdict or alerts.
+- eBay's new listings count like any store. Used listings (`used`) are shown separately and never
+  set the lowest price, verdict or alerts. No used listings for harnesses, ropes, helmets or hardware.
+  They are prototype-only: `db/seed.py` loads eBay as new.
 
 ## Categories
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gearwatch</title>
-<meta name="claude:search" content="A prototype outdoor gear price comparison store for camp and hike, climbing and running gear, laid out like the REI or Backcountry websites. You browse REI-style categories, open a product to compare retailer prices by size, see a price history chart with a buy-or-wait verdict, set price alerts, and read linked REI Expert Advice articles. Clean white retail design with black text, gray rules and sparing green and red. Uses sample prices.">
+<meta name="claude:search" content="A prototype outdoor gear price comparison store for camp and hike, climbing and running gear, laid out like the REI or Backcountry websites. You browse REI-style categories, open a product to compare retailer prices by size, including eBay and Amazon, tick the store memberships you have to see prices after rewards, see a price history chart with a buy-or-wait verdict, set price alerts, and read linked REI Expert Advice articles. Clean white retail design. Uses sample prices.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -53,6 +53,7 @@ nav .top[aria-expanded=true],nav .top.on{border-bottom-color:var(--ink);color:va
 <header class="hdr"><div class="bar"><div class="wrap">
   <a class="logo" href="#">GEAR<span>WATCH</span></a>
   <form class="find" id="findf" role="search"><input id="q" type="search" placeholder="Search for gear" aria-label="Search for gear" autocomplete="off"></form>
+  <a class="alink" href="#memberships">Memberships <b id="mcount">0</b></a>
   <a class="alink" href="#alerts">Price alerts <b id="acount">0</b></a>
 </div></div>
 <nav aria-label="Categories"><div class="wrap" id="nav"></div><div class="mega" id="mega" hidden></div></nav></header>
@@ -150,6 +151,17 @@ td.out{color:var(--mute)}
 .art .t{font-weight:600;font-size:18px;line-height:1.25;letter-spacing:-.01em}
 .art .s{margin-top:auto;font-size:14px;color:var(--mute)}
 .art .f{font-size:13px;color:var(--green);font-weight:600}
+.sub{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.tnote{font-size:14px;color:var(--mute);margin:8px 0 0}
+tr.usedh td{font-size:14px;color:var(--mute);font-weight:600;padding-top:18px}
+.mems{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin-top:20px}
+.mem{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:14px 18px 10px;transition:border-color .2s}
+.mem:has(input:checked){border-color:var(--ink)}
+.mem label{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;font-size:18px;cursor:pointer}
+.mem input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+.mem ul{margin:4px 0 8px;padding-left:20px;font-size:15px}
+.mem li{margin:4px 0}
+.mem a{margin-top:auto;min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--mute)}
 .al{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0}
 .al .pic{margin:0;width:64px}
 .al .st{font-size:15px}
@@ -171,7 +183,7 @@ footer b{display:block;color:var(--ink);margin-bottom:4px}
 <script>
 {
 const D=180, today=new Date();
-const R=['REI','Backcountry','evo','CampSaver','Amazon','Running Warehouse','Zappos'];
+const R=['REI','Backcountry','evo','CampSaver','Amazon','Running Warehouse','Zappos','eBay'];
 const SH=['7','7.5','8','8.5','9','9.5','10','10.5','11','11.5','12'],SC=['38','39','40','41','42','43','44'],OS=['One size'],SA=['XS','S','M','L','XL'];
 const CAT={camp:'Camp & Hike',climb:'Climb',run:'Run'};
 const TAX={
@@ -263,6 +275,22 @@ const IC={
  chair:'<path d="M12 10l6 20h16l2-20M10 40l10-10M38 40L30 30M18 30l-4 10M30 30l4 10"/>',
  lamp:'<rect x="16" y="18" width="16" height="12" rx="3"/><path d="M6 24h10M32 24h10M24 22v4M36 14l6-4M36 34l6 4"/>'
 };
+// Store memberships. Terms are real, checked Dec 2026 on the linked pages; recheck before relying on them.
+// rate = share of the price returned as store credit, full = only full-price items earn it.
+const M=[
+ {id:'rei',s:'REI',n:'REI Co-op',cost:'$30 once, for life',rate:.1,full:1,back:'in next March’s reward',ship:()=>'Free standard shipping',
+  d:['Typically 10% back on full-price items, paid the following March. REI does not guarantee the rate.','Sale, clearance and outlet items earn nothing.','Free standard US shipping with no minimum.'],u:'https://www.rei.com/membership/join'},
+ {id:'prime',s:'Amazon',n:'Amazon Prime',cost:'$14.99 a month or $139 a year',rate:0,ship:()=>'Free Prime delivery',
+  d:['Free, faster delivery on Prime items with no minimum.','Without Prime, free delivery needs a $35 order shipped by Amazon.','No money back on gear, so Amazon’s price stays the same.'],u:'https://www.aboutamazon.com/news/retail/amazon-free-delivery'},
+ {id:'backcountry',s:'Backcountry',n:'Backcountry Summit Club+',cost:'$49 a year plus tax',rate:.1,back:'as cash back balance',ship:v=>v>=150?'Free 2-day shipping':'',
+  d:['10% back as a balance for later orders. Sale prices count too.','Free 2-day shipping on orders of $150 or more.','The free Summit Club tier earns no cash back.'],u:'https://www.backcountry.com/info/loyalty'},
+ {id:'evo',s:'evo',n:'evo Membership',cost:'Free',rate:.1,back:'in points',
+  d:['1 point per $1, and 200 points make a $20 reward.','Rewards work on full-price items in orders of $60 or more.','Points last 365 days.'],u:'https://www.evo.com/pages/membership-faq'},
+ {id:'campsaver',s:'CampSaver',n:'CampSaver Rewards',cost:'Free',rate:.05,full:1,back:'in rewards',
+  d:['5% back on full-price items, to use on later orders.','Sale and outlet items earn nothing.'],u:'https://www.campsaver.com/campsaver-rewards-policy.html'},
+ {id:'zappos',s:'Zappos',n:'Zappos VIP',cost:'Free',rate:.01,back:'in points',
+  d:['1 point per $1, and 100 points make a $1 code.','Linking a Prime account doubles the points. Prices here use the basic rate.'],u:'https://www.zappos.com/c/vip-faqs'}
+];
 const icon=k=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IC[k]||IC.pack}</svg>`;
 
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -272,21 +300,27 @@ const day=d=>{const x=new Date(today);x.setDate(x.getDate()-(D-1-d));return x};
 const fmt=d=>day(d).toLocaleDateString('en-US',{month:'short',day:'numeric'});
 const slug=s=>s.toLowerCase().replace(/&/g,'and').replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
+const ALL=['Amazon','eBay']; // marketplaces carry every product in the sample data
+// No used listings for gear that holds a fall: a buyer can't check its history.
+const NOUSED=['harness','rope','helmet','biner'];
 P.forEach((p,i)=>{
   p.id=i;const r=rng(i*977+13);
-  const shops=R.filter((s,j)=>s==='Running Warehouse'?p.c==='run'&&!!p.fw:s==='Zappos'?!!p.fw:(j===0||r()<0.8));
+  const shops=R.filter((s,j)=>s==='Running Warehouse'?p.c==='run'&&!!p.fw:s==='Zappos'?!!p.fw:(j===0||r()<0.8||ALL.includes(s)));
   p.shops=shops.map(s=>{
-    const q=rng(hs(s)+i*31);const base=p.m*(0.98+q()*0.04);let sale=0,depth=0;const h=[];
+    const q=rng(hs(s)+i*31);const base=p.m*(0.98+q()*0.04);let sale=0,depth=0,full=true;const h=[];
     for(let d=0;d<D;d++){
       if(sale>0)sale--;else if(q()<0.022){sale=5+Math.floor(q()*18);depth=0.1+q()*0.22}
       let f=sale>0?1-depth:1;
       if((d>=38&&d<48)||(d>=148&&d<156))f=Math.min(f,0.78+q()*0.04);
       if(p.roll&&d>D-28)f=Math.min(f,0.66+q()*0.06);
-      h.push(Math.max(1,Math.round(base*f)-0.05));
+      full=f===1;h.push(Math.max(1,Math.round(base*f)-0.05));
     }
     let stock=p.sz.filter(()=>q()<(p.roll?0.45:0.72));if(!stock.length)stock=[p.sz[Math.floor(q()*p.sz.length)]];
-    return{s,h,now:h[D-1],stock};
+    return{s,h,now:h[D-1],stock,full};
   }).sort((a,b)=>a.now-b.now);
+  // One used eBay listing, kept out of p.shops so it never sets the low, the verdict or an alert.
+  const u=rng(hs('eBay used')+i*31),g=Math.floor(u()*3);
+  p.used=NOUSED.includes(p.i)?null:{now:Math.round(p.m*([.68,.56,.44][g]+u()*.06))-.05,cond:p.i==='watch'?'Used':'Pre-owned, '+['excellent','good','fair'][g],size:p.sz[Math.floor(u()*p.sz.length)]};
   p.low=Array.from({length:D},(_,d)=>Math.min(...p.shops.map(x=>x.h[d])));
   p.now=p.low[D-1];p.min=Math.min(...p.low);p.avg=p.low.reduce((a,b)=>a+b,0)/D;p.minDay=p.low.lastIndexOf(p.min);
   p.sig=p.now<=p.min*1.03?'buy':p.now>p.avg*1.01?'wait':'fair';
@@ -294,7 +328,14 @@ P.forEach((p,i)=>{
 });
 const SIG={buy:['Good time to buy','6-month low price'],wait:['Consider waiting','Usually cheaper'],fair:['Fair price','Below average price']};
 
-let st={q:'',sort:'deal',size:{},range:180};
+let st={q:'',sort:'deal',size:{},range:180,mem:[]};
+try{const m=JSON.parse(localStorage.getItem('gw-members')||'[]');if(Array.isArray(m))st.mem=m.filter(id=>M.some(x=>x.id===id))}catch(e){}
+const saveM=()=>{try{localStorage.setItem('gw-members',JSON.stringify(st.mem))}catch(e){}};
+const memOf=x=>M.find(m=>m.s===x.s&&st.mem.includes(m.id));
+const back=x=>{const m=memOf(x);return m&&(x.full||!m.full)?Math.floor(x.now*m.rate*100+1e-6)/100:0};
+const net=x=>x.now-back(x);
+// The listing that is cheapest after rewards, if that beats today's lowest price.
+const bestNet=p=>{const x=[...p.shops].sort((a,b)=>net(a)-net(b))[0];return net(x)<p.now-.005?x:null};
 let alerts=[];try{alerts=JSON.parse(localStorage.getItem('gw-alerts2')||'[]')}catch(e){}
 const saveA=()=>{try{localStorage.setItem('gw-alerts2',JSON.stringify(alerts))}catch(e){}};
 const sameAlert=(id,size)=>a=>a.id===id&&a.size===size;
@@ -302,7 +343,7 @@ const $=id=>document.getElementById(id);
 
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
-  if(h==='alerts')return{v:'alerts'};
+  if(h==='alerts'||h==='memberships')return{v:h};
   let m=h.match(/^p-(\d+)$/);if(m&&P[+m[1]])return{v:'prod',p:P[+m[1]]};
   m=h.match(/^(camp|climb|run)(?:--([a-z0-9-]+))?$/);
   if(m){const sub=m[2]?TAX[m[1]].find(s=>slug(s)===m[2]):'';return{v:'cat',c:m[1],s:sub||''}}
@@ -322,11 +363,12 @@ function openMega(k){
 const closeMega=()=>{$('mega').hidden=true;document.querySelectorAll('nav .top').forEach(b=>b.setAttribute('aria-expanded','false'))};
 
 function tile(p){
-  const sale=p.off>0.03;
+  const sale=p.off>0.03,bn=bestNet(p);
   return `<a class="tile" href="#p-${p.id}"><div class="pic">${icon(p.i)}</div>
   <span class="br">${p.b}</span><span class="nm">${p.n}</span>
   <span class="price ${sale?'sale':''}">${money(p.now)}</span>
   ${sale?`<span class="was">Compare at <s>${money(p.m)}</s></span>`:''}
+  ${bn?`<span class="was">${money(net(bn))} after ${bn.s} rewards</span>`:''}
   <span class="deal ${p.sig==='buy'?'buy':''}">${SIG[p.sig][1]} · ${p.shops.length} stores</span></a>`;
 }
 function catView(r){
@@ -359,21 +401,37 @@ function notes(p){
   else if(p.shops.length>1)out.push(`The gap between the cheapest and most expensive retailer today is ${money(p.shops[p.shops.length-1].now-p.shops[0].now)}.`);
   return out;
 }
+// Small print under a store name: who is selling, and what the shopper's membership adds.
+function perk(x){
+  const m=memOf(x),out=[];
+  if(x.s==='eBay')out.push('New, from individual sellers');
+  if(x.s==='Amazon'&&!m&&x.now<35)out.push('Under the $35 free delivery minimum');
+  if(m){
+    if(back(x)>0)out.push(`${money(back(x))} back ${m.back}`);
+    else if(m.rate)out.push('On sale, so no reward');
+    const sh=m.ship&&m.ship(x.now);if(sh)out.push(sh);
+  }
+  return out.map(t=>`<span class="sub">${t}</span>`).join('');
+}
 function prodView(p){
   const size=st.size[p.id]||'';
-  const rows=p.shops.map(x=>({...x,has:!size||x.stock.includes(size)})).sort((a,b)=>(b.has-a.has)||(a.now-b.now));
+  const rows=p.shops.map(x=>({...x,has:!size||x.stock.includes(size)})).sort((a,b)=>(b.has-a.has)||(net(a)-net(b))||(a.now-b.now));
+  const bn=bestNet(p),rw=rows.some(x=>back(x)>0),mine=M.filter(m=>st.mem.includes(m.id)&&p.shops.some(x=>x.s===m.s)),u=p.used;
   const sale=p.off>0.03,saved=alerts.find(sameAlert(p.id,size));
   $('view').innerHTML=`<div class="crumb"><a href="#">Home</a> / <a href="#${p.c}">${CAT[p.c]}</a> / <a href="#${p.c}--${slug(p.s)}">${p.s}</a> / ${p.l}</div>
   <div class="prod"><div class="pic">${icon(p.i)}</div>
   <div class="info"><div class="br">${p.b}</div><h1>${p.n}</h1>
     <div class="price ${sale?'sale':''}">${money(p.now)}</div>${sale?`<div class="was">Compare at <s>${money(p.m)}</s> · ${Math.round(p.off*100)}% off at ${p.shops[0].s}</div>`:`<div class="was">Lowest price, at ${p.shops[0].s}</div>`}
+    ${bn?`<div class="was">With your memberships: <b>${money(net(bn))}</b> after rewards at ${bn.s}. You pay ${money(bn.now)} today.</div>`:''}
     <div class="verdict ${p.sig}"><b>${SIG[p.sig][0]}</b><p>${why(p)}</p></div>
     <div class="lbl">Size${size?`: ${size}`:''}</div>
     <div class="sizes" id="sizes">${p.sz.map(s=>`<button data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div>
     <div class="lbl">Compare stores${size?` in size ${size}`:''}</div>
-    <div class="scroll"><table><thead><tr><th>Store</th><th>Price</th><th>${size?'In your size':'Sizes in stock'}</th></tr></thead><tbody>
-    ${rows.map((x,i)=>`<tr class="${i===0&&x.has?'best':''}"><td>${x.s}</td><td class="pr">${money(x.now)}</td><td class="${x.has?'':'out'}">${size?(x.has?'In stock':'Out of stock'):x.stock.join(', ')}</td></tr>`).join('')}
+    <div class="scroll"><table><thead><tr><th>Store</th><th>Price</th>${rw?'<th>After rewards</th>':''}<th>${size?'In your size':'Sizes in stock'}</th></tr></thead><tbody>
+    ${rows.map((x,i)=>`<tr class="${i===0&&x.has?'best':''}"><td>${x.s}${perk(x)}</td><td class="pr">${money(x.now)}</td>${rw?`<td>${back(x)>0?money(net(x)):'<span class="mute">Same</span>'}</td>`:''}<td class="${x.has?'':'out'}">${size?(x.has?'In stock':'Out of stock'):x.stock.join(', ')}</td></tr>`).join('')}
+    ${u?`<tr class="usedh"><td colspan="${rw?4:3}">Used, not counted in the lowest price or alerts</td></tr><tr><td>eBay<span class="sub">${u.cond}</span></td><td class="pr">${money(u.now)}</td>${rw?'<td><span class="mute">Same</span></td>':''}<td class="${!size||u.size===size?'':'out'}">${size&&u.size!==size?`Only in ${u.size}`:size?'In stock':u.size}</td></tr>`:''}
     </tbody></table></div>
+    <p class="tnote">${mine.length?`Using ${mine.map(m=>m.n).join(', ')}. ${rw?'Sorted by price after rewards, which are store credit for later. ':''}<a href="#memberships">Change memberships</a>`:'<a href="#memberships">Add your store memberships</a> to see shipping perks and prices after rewards.'}</p>
     <div class="lbl">Price alert</div>
     <form class="alertf" id="af"><label class="mute" for="atarget">Notify me at or below</label><input id="atarget" type="number" min="1" step="1" inputmode="decimal" value="${saved?+saved.target:Math.floor(p.min)}"><button class="btn" type="submit">${size?`Set alert for size ${size}`:'Choose a size first'}</button></form>
   </div></div>
@@ -415,16 +473,22 @@ function draw(){
 const ro=new ResizeObserver(draw);
 function alertView(){
   $('view').innerHTML=`<div class="crumb"><a href="#">Home</a> / Price alerts</div><div class="cat"><h1>Price alerts</h1></div>
-  <p class="mute">An alert is met when any store has your size in stock at or below your target. Saved in this browser only.</p>
+  <p class="mute">An alert is met when any store has your size in stock, new, at or below your target. Saved in this browser only.</p>
   ${alerts.length?alerts.map((a,i)=>{const p=P[a.id];if(!p)return'';const ok=p.shops.filter(x=>x.stock.includes(a.size)).sort((u,v)=>u.now-v.now);const hit=ok.find(x=>x.now<=a.target);
    return `<div class="al"><a class="pic" href="#p-${p.id}">${icon(p.i)}</a><div><a href="#p-${p.id}"><b>${p.b}</b> ${p.n}</a><div class="mute">Size ${a.size} · target ${money(+a.target)}</div>
    <div class="st ${hit?'hit':''}">${hit?`Target met: ${money(hit.now)} at ${hit.s}`:ok.length?`Best in your size: ${money(ok[0].now)} at ${ok[0].s}`:'Your size is out of stock everywhere'}</div></div>
    <button data-rm="${i}">Remove</button></div>`}).join(''):'<p class="empty">No alerts yet. Open a product, pick a size and set a target price.</p>'}`;
 }
+function memView(){
+  $('view').innerHTML=`<div class="crumb"><a href="#">Home</a> / Memberships</div><div class="cat"><h1>Your memberships</h1></div>
+  <p class="mute">Tick the ones you have. Store tables then show your shipping perks and the price after rewards. Saved in this browser only.</p>
+  <div class="mems">${M.map(m=>`<div class="mem"><label><input type="checkbox" id="mem-${m.id}" data-m="${m.id}" ${st.mem.includes(m.id)?'checked':''}>${m.n}</label><div class="mute">${m.cost}</div><ul>${m.d.map(t=>`<li>${t}</li>`).join('')}</ul><a href="${m.u}" target="_blank" rel="noopener">See ${m.s} terms ↗</a></div>`).join('')}</div>
+  <div class="sec"><h2>How this is counted</h2><ul class="notes"><li>Rewards are store credit for a later order. You still pay the full price today.</li><li>The lowest price, price history, buy or wait verdict and alerts all use the price you pay today.</li><li>Membership fees are not subtracted.</li><li>Terms were checked in December 2026 and can change. Prices are sample data.</li></ul></div>`;
+}
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){
-  const r=route();closeMega();navBar(r);$('acount').textContent=alerts.length;
-  if(r.v==='prod')prodView(r.p);else if(r.v==='alerts')alertView();else catView(r);
+  const r=route();closeMega();navBar(r);$('acount').textContent=alerts.length;$('mcount').textContent=st.mem.length;
+  if(r.v==='prod')prodView(r.p);else if(r.v==='alerts')alertView();else if(r.v==='memberships')memView();else catView(r);
 }
 
 addEventListener('hashchange',()=>{st.q='';$('q').value='';render();scrollTo(0,0)});
@@ -434,7 +498,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('nav'))closeMega()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMega()});
 $('findf').addEventListener('submit',e=>{e.preventDefault();$('q').blur()});
 $('q').addEventListener('input',e=>{st.q=e.target.value;const r=route();if(r.v!=='cat'){history.replaceState(null,'',location.pathname+location.search);}catView(route())});
-$('view').addEventListener('change',e=>{if(e.target.id==='sort'){st.sort=e.target.value;catView(route())}});
+$('view').addEventListener('change',e=>{if(e.target.id==='sort'){st.sort=e.target.value;catView(route())}
+  const id=e.target.dataset.m;if(id){st.mem=st.mem.filter(x=>x!==id);if(e.target.checked)st.mem.push(id);saveM();$('mcount').textContent=st.mem.length}
+});
 $('view').addEventListener('click',e=>{
   const r=route();
   const sb=e.target.closest('#sizes button');if(sb&&r.p){st.size[r.p.id]=sb.dataset.s===st.size[r.p.id]?'':sb.dataset.s;
